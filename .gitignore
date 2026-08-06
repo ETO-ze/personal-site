@@ -1,0 +1,7 @@
+.playwright-cli/
+output/
+migration-private/
+*.log
+Thumbs.db
+.DS_Store
+
