@@ -4,7 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DuskRain Control Nexus</title>
-  <meta name="description" content="DuskRain 首页，包含 GitHub、Dashboard、置顶仓库、博客入口与受保护的 Freqtrade 交易台。">
+  <meta name="description" content="DuskRain 系统入口，包含 GitHub、Dashboard、置顶仓库、博客入口与受保护的 Freqtrade 交易台。">
+  <link rel="canonical" href="https://duskrain.cn/personal/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="DuskRain Control Nexus">
+  <meta property="og:description" content="DuskRain 系统入口，集中访问公开项目、只读看板与受保护服务。">
+  <meta property="og:url" content="https://duskrain.cn/personal/">
   <link rel="icon" href="/assets/favicon.ico?v=20260509a" sizes="any">
   <link rel="icon" type="image/png" href="/assets/site-icon.png?v=20260509a">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20260509a">
@@ -24,12 +30,13 @@
         <p class="eyebrow">DUSKRAIN SYSTEM ENTRY</p>
         <h1>个人开源入口与量化控制中枢</h1>
         <p class="lede">
-          这里是 DuskRain 的统一入口。公开层展示 GitHub、核心仓库、Dashboard 与博客入口，交易执行层继续隔离在受保护域名下，避免把机器人控制权限直接暴露在首页。
+          这里保留 DuskRain 的系统入口。公开层展示 GitHub、核心仓库、Dashboard 与博客入口，交易执行层继续隔离在受保护域名下，避免把机器人控制权限直接暴露在公开页面。
         </p>
         <div class="hero-actions">
           <a class="button hero-button" href="#modules">查看模块</a>
+          <a class="button hero-button" href="/login/">登录工作区</a>
           <a class="button hero-button" href="https://github.com/ETO-ze" target="_blank" rel="noopener noreferrer">打开 GitHub</a>
-          <a class="button hero-button" href="https://duskrain.cn/personal/" target="_blank" rel="noopener noreferrer">个人官网</a>
+          <a class="button hero-button" href="/">返回主站</a>
           <a class="button hero-button" href="https://duskrain.cn/dashboard/" target="_blank" rel="noopener noreferrer">进入看板</a>
           <a class="button hero-button" href="https://duskrain.cn/stock-analysis/" target="_blank" rel="noopener noreferrer">美股看盘工作台</a>
           <a class="button hero-button" href="https://www.duskrain.cn/" target="_blank" rel="noopener noreferrer">进入交易台</a>
@@ -41,8 +48,8 @@
           <span>System Broadcast</span>
         </div>
         <ul>
-          <li>首页已接入 GitHub 个人主页与置顶仓库展示区。</li>
-          <li>个人官网板块已上线，用于对外展示个人介绍、项目方向和常用入口。</li>
+          <li>主站已升级为个人官网，用于对外展示个人介绍、项目方向和常用入口。</li>
+          <li>当前页面保留 GitHub、看板、研究工具与受保护服务的系统入口。</li>
           <li>Dashboard 已上线，承接服务器只读状态、同步时间与健康检查展示。</li>
           <li>授权数字分身展示区已迁入本站，公开层不再依赖受限托管域名。</li>
           <li>美股看盘工作台已预留信息层、盘前层、财报资金层与风控闸门。</li>
@@ -55,7 +62,7 @@
       <article>
         <span class="label">01</span>
         <h2>公开展示层</h2>
-        <p>首页只展示公开资料、个人项目与文档入口，适合对外介绍，不承担敏感交易控制职能。</p>
+        <p>系统入口只展示公开资料、个人项目与文档入口，不承担敏感交易控制职能。</p>
       </article>
       <article>
         <span class="label">02</span>
@@ -65,7 +72,7 @@
       <article>
         <span class="label">03</span>
         <h2>认证隔离层</h2>
-        <p>交易台仍然通过独立域名与认证链路访问，首页只做跳转，不直接加载机器人面板。</p>
+        <p>交易台仍然通过独立域名与认证链路访问，当前页面只做跳转，不直接加载机器人面板。</p>
       </article>
     </section>
 
@@ -182,9 +189,9 @@
           <p>对外介绍页，集中展示个人方向、项目矩阵、技术栈和公开联系方式，作为 DuskRain 的正式个人名片入口。</p>
           <div class="meta">
             <span>入口</span>
-            <code>duskrain.cn/personal</code>
+            <code>duskrain.cn</code>
           </div>
-          <a class="button secondary" href="https://duskrain.cn/personal/" target="_blank" rel="noopener noreferrer">打开个人官网</a>
+          <a class="button secondary" href="/">打开个人官网</a>
         </article>
 
         <article class="module-card highlight">
@@ -238,7 +245,7 @@
 
     <section class="footer-panel">
       <p class="eyebrow">SYSTEM NOTES</p>
-      <p>当前首页是公开展示层。Dashboard 承担只读状态聚合，交易执行、策略切换与 API 仍保持私有访问。公开层、监控层与控制层已经分离。</p>
+      <p>当前页面是公开系统入口。Dashboard 承担只读状态聚合，交易执行、策略切换与 API 仍保持私有访问。公开层、监控层与控制层已经分离。</p>
     </section>
   </main>
   <script>

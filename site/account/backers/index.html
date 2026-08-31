@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#020510" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'" />
+    <title>赞助榜管理 · DuskRain</title>
+    <meta name="description" content="管理 DuskRain 公开赞助榜。" />
+    <link rel="icon" href="/assets/favicon.ico?v=20260509a" sizes="any" />
+    <link rel="stylesheet" href="/auth/auth.css?v=20260827a" />
+    <link rel="stylesheet" href="/account/backers/backers.css?v=20260827a" />
+  </head>
+  <body>
+    <div class="auth-shell">
+      <nav class="auth-nav" aria-label="赞助榜管理导航">
+        <a class="brand" href="/">
+          <img src="/assets/site-icon.png?v=20260509a" alt="" width="34" height="34" />
+          <span>DUSKRAIN</span>
+        </a>
+        <div class="nav-actions">
+          <a class="nav-link" href="/#backers">查看贡献榜</a>
+          <a class="nav-link" href="/account/">账户中心</a>
+        </div>
+      </nav>
+
+      <main class="backer-admin-stage">
+        <header class="backer-admin-hero">
+          <div>
+            <p class="kicker">Owner / Backers</p>
+            <h1>管理公开<br />赞助记录。</h1>
+            <p class="lede">金额会原样展示在主页。排序数值越小，显示位置越靠前。</p>
+          </div>
+          <section class="info-card admin-status" data-admin-status data-state="checking" aria-live="polite">
+            <span class="mini-label">Access control</span>
+            <h2 data-status-title>正在验证所有者身份</h2>
+            <p data-status-copy>只有 owner 账户可以读取和修改赞助记录。</p>
+          </section>
+        </header>
+
+        <div class="backer-admin-grid" data-admin-content hidden>
+          <section class="info-card editor-panel" aria-labelledby="editor-title">
+            <div class="panel-heading">
+              <div><span class="mini-label">Record editor</span><h2 id="editor-title" data-editor-title>新增记录</h2></div>
+              <button type="button" class="quiet-button" data-reset-form>清空</button>
+            </div>
+            <form class="backer-form" data-backer-form>
+              <input type="hidden" name="id" />
+              <label class="wide-field"><span>公开名称</span><input name="display_name" maxlength="64" required /></label>
+              <label><span>金额</span><input name="amount" type="number" min="0.01" max="999999999.99" step="0.01" inputmode="decimal" required /></label>
+              <label><span>币种</span><select name="currency"><option value="CNY">CNY</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="JPY">JPY</option><option value="HKD">HKD</option></select></label>
+              <label><span>排序</span><input name="display_order" type="number" min="0" max="100000" step="1" value="100" required /></label>
+              <label class="visibility-field"><span>公开显示</span><input name="visible" type="checkbox" checked /></label>
+              <label class="wide-field"><span>个人主页（可选）</span><input name="website_url" type="url" maxlength="200" placeholder="https://example.com" /></label>
+              <label class="wide-field"><span>简短说明（可选）</span><input name="note" maxlength="160" placeholder="例如：Early supporter" /></label>
+              <button class="save-button" type="submit" data-save-button>保存记录</button>
+              <p class="form-status" data-form-status aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="info-card records-panel" aria-labelledby="records-title">
+            <div class="panel-heading">
+              <div><span class="mini-label">Published data</span><h2 id="records-title">现有记录</h2></div>
+              <span class="record-count" data-record-count>0 条</span>
+            </div>
+            <div class="backer-records" data-backer-records>
+              <p class="empty-records">正在读取赞助榜…</p>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="auth-footer">
+        <span>© 2026 DuskRain · Owner console</span>
+        <a href="/privacy/">隐私政策</a>
+      </footer>
+    </div>
+    <script src="/account/backers/backers.js?v=20260827a"></script>
+  </body>
+</html>

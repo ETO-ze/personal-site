@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071014" />
+    <meta name="description" content="DuskRain 的美股持仓与公开买卖记录。" />
+    <title>Investment Ledger · DuskRain</title>
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="stylesheet" href="/account/investment/investment.css?v=20260829i" />
+  </head>
+  <body>
+    <div class="ledger-shell">
+      <header class="ledger-nav">
+        <a class="ledger-brand" href="/" aria-label="返回 DuskRain 首页">
+          <span class="brand-mark" aria-hidden="true">DR</span>
+          <span>DuskRain <small>Investment Ledger</small></span>
+        </a>
+        <div class="market-clock" data-quote-state>
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-updated>正在读取持仓…</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="portfolio-head" aria-labelledby="ledger-title">
+          <div>
+            <p class="eyebrow">US EQUITY · USD · FIFO</p>
+            <h1 id="ledger-title">美股持仓</h1>
+          </div>
+          <div class="summary-strip" aria-label="投资摘要">
+            <article><span>总资产</span><strong data-total-assets>—</strong><small>持仓 + 现金</small></article>
+            <article><span>持仓成本</span><strong data-total-cost>—</strong></article>
+            <article><span>投资收益</span><strong data-total-profit>—</strong><small>不含入金与出金</small></article>
+          </div>
+        </section>
+
+        <section class="visual-grid" aria-label="持仓图表">
+          <article class="chart-panel allocation-panel">
+            <header><h2>账户及现金分布</h2><span>按总资产</span></header>
+            <div class="allocation-visual">
+              <canvas data-allocation-chart width="360" height="260"></canvas>
+              <div class="allocation-center"><strong data-allocation-total>—</strong><small>USD</small></div>
+            </div>
+            <div class="allocation-legend" data-allocation-legend></div>
+          </article>
+          <article class="chart-panel value-panel">
+            <header><h2>成本 / 市值</h2><span>逐只股票</span></header>
+            <div class="value-bars" data-value-bars></div>
+          </article>
+        </section>
+
+        <section class="account-section" aria-labelledby="accounts-title">
+          <div class="section-heading"><h2 id="accounts-title">持仓</h2></div>
+          <div class="account-grid" data-account-grid aria-live="polite"></div>
+        </section>
+
+        <section class="empty-ledger" data-empty-state hidden><h2>还没有公开持仓</h2></section>
+        <section class="ledger-error" data-error-state hidden>
+          <h2>持仓数据暂时不可用</h2><p data-error-copy>请稍后刷新页面。</p>
+          <button type="button" data-retry>重新读取</button>
+        </section>
+      </main>
+
+      <footer class="ledger-footer"><span>© 2026 DuskRain</span><span>USD · FIFO</span></footer>
+    </div>
+    <script src="/account/investment/investment.js?v=20260829i"></script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+/* Embedded background mode. Original project: Otto Seiskari, MIT; see COPYRIGHT.md. */
+html, body, canvas { width: 100%; height: 100%; }
+.info, .link-bar, #hint-text, .dg, .stats { display: none !important; }
+canvas { display: block; }

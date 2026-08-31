@@ -1,0 +1,130 @@
+{
+  "id": "RC_V3_ASSEMBLY_0",
+  "units": "meters",
+  "assembly_rule": "Every visible part has one assembled pose, one parent interface, and one explode path defined in its own mating frame. The exploded view never assigns a global layer offset.",
+  "coordinate_system": {
+    "front_plane": "XY",
+    "front_axis": "+Z",
+    "grounded_part": "PRT_A0_BACKPLATE"
+  },
+  "datums": {
+    "D0_ORIGIN": [0, 0, 0],
+    "D1_FRONT": { "axis": [0, 0, 1] },
+    "D2_SPINDLE_AXIS": { "axis": [0, 0, 1] },
+    "D3_P01": { "angle_deg": 198 },
+    "D4_P02": { "angle_deg": 112 },
+    "D5_P03": { "angle_deg": 28 },
+    "D6_P04": { "angle_deg": 292 }
+  },
+  "joints": [
+    { "id": "J00", "type": "fixed", "a": "PRT_A0_BACKPLATE", "b": "PRT_A0_BEARING_CARRIER", "frame": "D2_SPINDLE_AXIS" },
+    { "id": "J01", "type": "revolute_locked", "a": "PRT_A0_BEARING_CARRIER", "b": "ASY_P01_TOOL", "frame": "D3_P01" },
+    { "id": "J02", "type": "revolute_locked", "a": "PRT_A0_BEARING_CARRIER", "b": "ASY_P02_RESEARCH", "frame": "D4_P02" },
+    { "id": "J03", "type": "revolute_locked", "a": "PRT_A0_BEARING_CARRIER", "b": "ASY_P03_INTERFACE", "frame": "D5_P03" },
+    { "id": "J04", "type": "revolute_locked", "a": "PRT_A0_BEARING_CARRIER", "b": "ASY_P04_DEPLOY", "frame": "D6_P04" },
+    { "id": "J05", "type": "fixed", "a": "ASY_P01_TOOL", "b": "PRT_B01_OPEN_ARC", "frame": "D3_P01" },
+    { "id": "J06", "type": "fixed", "a": "ASY_P04_DEPLOY", "b": "PRT_B03_PRIVATE_ARC", "frame": "D6_P04" }
+  ],
+  "subassemblies": [
+    {
+      "id": "ASY_A0_CORE",
+      "parent": null,
+      "role": "grounded identity datum",
+      "parts": [
+        { "id": "PRT_A0_BACKPLATE", "role": "grounded frame", "joint": null, "explode": null },
+        { "id": "PRT_A0_BEARING_CARRIER", "role": "carrier between core and practices", "joint": "J00", "explode": { "axis": [0, 0, 1], "distance": 0.045, "clearance": 0.006 } },
+        { "id": "PRT_A0_SPINDLE", "role": "identity spindle", "joint": "J00", "explode": { "axis": [0, 0, 1], "distance": 0.072, "clearance": 0.008 } },
+        { "id": "PRT_A0_APERTURE", "role": "sealed front aperture", "joint": "J00", "explode": { "axis": [0, 0, 1], "distance": 0.102, "clearance": 0.006 } },
+        { "id": "PRT_A0_KERNEL", "role": "identity kernel", "joint": "J00", "explode": { "axis": [0, 0, 1], "distance": 0.126, "clearance": 0.005 } }
+      ]
+    },
+    {
+      "id": "ASY_P01_TOOL",
+      "parent": "PRT_A0_BEARING_CARRIER",
+      "role": "tool development; straight rail and socket",
+      "datum": "D3_P01",
+      "parts": [
+        { "id": "PRT_P01_CLEVIS", "role": "carrier-side fork", "joint": "J01", "explode": { "axis": [1, 0, 0], "distance": 0.034, "clearance": 0.006 } },
+        { "id": "PRT_P01_PIN", "role": "clevis pin", "joint": "J01", "explode": { "axis": [0, 0, 1], "distance": 0.048, "clearance": 0.004 } },
+        { "id": "PRT_P01_RAIL", "role": "tool rail", "joint": "J01", "explode": { "axis": [1, 0, 0], "distance": 0.076, "clearance": 0.010 } },
+        { "id": "PRT_I01_CARRIER", "role": "works index carrier mounted on rail", "joint": "fixed", "explode": { "axis": [0, 0, 1], "distance": 0.040, "clearance": 0.006 } },
+        { "id": "PRT_W01_DOCK", "role": "works docking plate", "joint": "fixed", "explode": { "axis": [1, 0, 0], "distance": 0.062, "clearance": 0.008 } }
+      ]
+    },
+    {
+      "id": "ASY_P02_RESEARCH",
+      "parent": "PRT_A0_BEARING_CARRIER",
+      "role": "research validation; twin calibrated rails",
+      "datum": "D4_P02",
+      "parts": [
+        { "id": "PRT_P02_CLEVIS", "role": "carrier-side fork", "joint": "J02", "explode": { "axis": [1, 0, 0], "distance": 0.034, "clearance": 0.006 } },
+        { "id": "PRT_P02_PIN", "role": "clevis pin", "joint": "J02", "explode": { "axis": [0, 0, 1], "distance": 0.048, "clearance": 0.004 } },
+        { "id": "PRT_P02_RAILS", "role": "paired calibration rails", "joint": "J02", "explode": { "axis": [1, 0, 0], "distance": 0.076, "clearance": 0.010 } },
+        { "id": "PRT_I02_CARRIER", "role": "tools index carrier mounted between rails", "joint": "fixed", "explode": { "axis": [0, 0, 1], "distance": 0.040, "clearance": 0.006 } },
+        { "id": "PRT_W02_DOCK", "role": "research docking plate", "joint": "fixed", "explode": { "axis": [1, 0, 0], "distance": 0.062, "clearance": 0.008 } }
+      ]
+    },
+    {
+      "id": "ASY_P03_INTERFACE",
+      "parent": "PRT_A0_BEARING_CARRIER",
+      "role": "interface experience; curved conduit frame",
+      "datum": "D5_P03",
+      "parts": [
+        { "id": "PRT_P03_CLEVIS", "role": "carrier-side fork", "joint": "J03", "explode": { "axis": [1, 0, 0], "distance": 0.034, "clearance": 0.006 } },
+        { "id": "PRT_P03_PIN", "role": "clevis pin", "joint": "J03", "explode": { "axis": [0, 0, 1], "distance": 0.048, "clearance": 0.004 } },
+        { "id": "PRT_P03_FRAME", "role": "curved interface frame", "joint": "J03", "explode": { "axis": [1, 0, 0], "distance": 0.070, "clearance": 0.010 } },
+        { "id": "PRT_I03_CARRIER", "role": "markets index carrier on frame", "joint": "fixed", "explode": { "axis": [0, 0, 1], "distance": 0.040, "clearance": 0.006 } },
+        { "id": "PRT_W03_DOCK", "role": "digital twin docking plate", "joint": "fixed", "explode": { "axis": [1, 0, 0], "distance": 0.062, "clearance": 0.008 } }
+      ]
+    },
+    {
+      "id": "ASY_P04_DEPLOY",
+      "parent": "PRT_A0_BEARING_CARRIER",
+      "role": "deploy boundary; double-rib locked frame",
+      "datum": "D6_P04",
+      "parts": [
+        { "id": "PRT_P04_CLEVIS", "role": "carrier-side fork", "joint": "J04", "explode": { "axis": [1, 0, 0], "distance": 0.034, "clearance": 0.006 } },
+        { "id": "PRT_P04_PIN", "role": "clevis pin", "joint": "J04", "explode": { "axis": [0, 0, 1], "distance": 0.048, "clearance": 0.004 } },
+        { "id": "PRT_P04_RIBS", "role": "locked double rib", "joint": "J04", "explode": { "axis": [1, 0, 0], "distance": 0.082, "clearance": 0.010 } },
+        { "id": "PRT_I04_CARRIER", "role": "notes index carrier mounted on ribs", "joint": "fixed", "explode": { "axis": [0, 0, 1], "distance": 0.040, "clearance": 0.006 } },
+        { "id": "PRT_W04_DOCK", "role": "game docking plate", "joint": "fixed", "explode": { "axis": [1, 0, 0], "distance": 0.066, "clearance": 0.008 } }
+      ]
+    },
+    {
+      "id": "ASY_A4_ROUTE_OUTPUT",
+      "parent": "PRT_A0_SPINDLE",
+      "role": "routes and rain are constrained conduits on existing practices",
+      "parts": [
+        { "id": "PRT_R01_CONDUIT", "role": "tool conduit", "joint": "fixed", "explode": { "axis": [0, 0, 1], "distance": 0.030, "clearance": 0.004 } },
+        { "id": "PRT_R02_CONDUIT", "role": "research conduit", "joint": "fixed", "explode": { "axis": [0, 0, 1], "distance": 0.030, "clearance": 0.004 } },
+        { "id": "PRT_R03_CONDUIT", "role": "interface conduit", "joint": "fixed", "explode": { "axis": [0, 0, 1], "distance": 0.030, "clearance": 0.004 } },
+        { "id": "PRT_R04_CONDUIT", "role": "deploy conduit", "joint": "fixed", "explode": { "axis": [0, 0, 1], "distance": 0.030, "clearance": 0.004 } },
+        { "id": "PRT_A5_FIN_BANKS", "role": "four output fin banks mounted beside conduits", "joint": "fixed", "explode": { "axis": [0, 0, 1], "distance": 0.052, "clearance": 0.006 } }
+      ]
+    },
+    {
+      "id": "ASY_A6_BOUNDARY",
+      "parent": "ASY_P01_TOOL",
+      "role": "access shell is supported by dock-side stand-offs, not floating",
+      "parts": [
+        { "id": "PRT_B01_OPEN_ARC", "role": "open access arc", "joint": "J05", "explode": { "axis": [0, 0, 1], "distance": 0.050, "clearance": 0.008 } },
+        { "id": "PRT_B02_QUIET_ARC", "role": "quiet access arc", "joint": "fixed", "explode": { "axis": [0, 0, 1], "distance": 0.050, "clearance": 0.008 } },
+        { "id": "PRT_B03_PRIVATE_ARC", "role": "private access arc", "joint": "J06", "explode": { "axis": [0, 0, 1], "distance": 0.050, "clearance": 0.008 } }
+      ]
+    }
+  ],
+  "exploded_sequences": [
+    "release kernel and aperture along D2",
+    "withdraw each clevis pin along its own local Z",
+    "slide practice rails out along their individual D3-D6 axes",
+    "lift carriers and routes normal to their rail interfaces",
+    "separate dock plates along their local radial normals",
+    "lift the boundary arcs along their own stand-off axes"
+  ],
+  "acceptance": [
+    "assembled pose has no floating visible assembly", 
+    "each exploded part keeps its assembled orientation", 
+    "every exploded direction is traceable to a listed joint or mating frame", 
+    "explode = 0 restores all mating interfaces exactly"
+  ]
+}

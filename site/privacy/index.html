@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05080b">
+  <meta name="description" content="DuskRain Community 隐私政策：账户、Google/GitHub 登录、留言与数据请求说明。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <link rel="canonical" href="https://duskrain.cn/privacy/">
+  <link rel="alternate" hreflang="en" href="https://duskrain.cn/privacy/en/">
+  <link rel="icon" href="/assets/favicon.ico?v=20260509a" sizes="any">
+  <link rel="stylesheet" href="/legal/legal.css?v=20260825b">
+  <title>隐私政策 · DuskRain Community</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <nav class="topbar" aria-label="主要导航">
+    <a class="brand" href="/community/"><img src="/black-hole/assets/logo.webp" alt=""><span>DuskRain Community</span></a>
+    <div class="toplinks"><a href="/community/">Overview</a><a aria-current="page" href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+  </nav>
+  <header class="hero">
+    <p class="eyebrow">DuskRain Community</p>
+    <h1>隐私政策</h1>
+    <p class="lead">本隐私政策说明 DuskRain Community 如何收集、使用、保存、共享和删除账户及社区功能相关数据。</p>
+    <div class="meta"><span>生效日期：2026 年 8 月 25 日</span><span>运营者：DuskRain</span><span>联系：prdusk.com@gmail.com</span></div>
+    <div class="language-switch"><span aria-current="true">简体中文</span><a href="/privacy/en/" hreflang="en">English</a></div>
+  </header>
+  <main class="legal-main" id="main">
+    <section class="policy-card notice">
+      <h2>摘要</h2>
+      <ul>
+        <li>浏览公开页面不需要账户。</li>
+        <li>邮箱密码注册只保存 Argon2id 密码哈希，不保存明文密码。</li>
+        <li>Google 登录只申请 <code>openid</code>、<code>email</code>、<code>profile</code>；长期保存 <code>sub</code>、已验证邮箱和展示名称，不保存 Google access token 或 refresh token。</li>
+        <li>不读取 Gmail、Drive、联系人或日历，不做广告追踪，不出售账户数据。</li>
+        <li>需要访问、更正、导出或删除账户数据，请使用注册邮箱联系 <a href="mailto:prdusk.com@gmail.com?subject=DuskRain%20%E6%95%B0%E6%8D%AE%E8%AF%B7%E6%B1%82">prdusk.com@gmail.com</a>。</li>
+      </ul>
+    </section>
+
+    <section class="policy-card">
+      <h2>1. 我们处理哪些数据</h2>
+      <h3>邮箱与密码账户</h3>
+      <p>使用邮箱注册时，我们处理你的邮箱、公开昵称、账户密码的 Argon2id 哈希，以及邮箱验证、密码重置和登录所需的临时状态与令牌信息。DuskRain Community 不保存明文密码。</p>
+      <h3>公开内容与个人资料</h3>
+      <p>当你主动使用社区功能时，我们处理你发布的留言和回复、公开昵称，以及你选择公开展示的个人资料。它们可能被任何访问相应页面的人看到；请不要提交你不希望公开的信息。</p>
+      <h3>Google 登录</h3>
+      <p>Google OpenID Connect 响应可能包含 <code>sub</code>、<code>email</code>、<code>email_verified</code>、<code>name</code>，以及头像 URL、名字拆分或语言区域等标准 profile claims。DuskRain 实际使用并长期保存的 Google 数据只有稳定标识 <code>sub</code>、已验证邮箱和展示名称；其他不需要的字段即使短暂出现在响应中，也会被忽略且不写入账户资料。</p>
+      <h3>GitHub 登录</h3>
+      <p>GitHub 登录只读取完成身份识别所需的数字用户 ID、用户名或姓名和经过验证的邮箱。访问令牌仅在本次登录中用于读取这些资料，不写入数据库，也不用于读取代码仓库内容。</p>
+      <h3>会话与安全信息</h3>
+      <p>服务会处理完成网络通信、限速、安全保护和故障排查所需的 IP 地址与客户端标识。会话中的 IP 和 User-Agent 以密钥哈希保存；必要的登录与安全事件会记录在审计日志中。会话和一次性验证/重置令牌只保存不可逆哈希。</p>
+    </section>
+
+    <section class="policy-card notice">
+      <h2>2. Google 用户数据</h2>
+      <h3>访问</h3>
+      <p>DuskRain Community 只请求 <code>openid</code>、<code>email</code>、<code>profile</code>，用于确认 Google 身份、取得已验证邮箱和设置展示名称。不请求或读取 Gmail、Google Drive、Contacts、Calendar 或其他 Google 私人内容。</p>
+      <h3>使用</h3>
+      <p>Google 数据只用于识别登录主体、创建或识别 DuskRain 账户、确认邮箱验证状态、设置展示名称、建立 DuskRain 自己的会话以及防止冒用和滥用。不会用于广告、信用评估、数据出售、数据经纪或无关画像。</p>
+      <h3>保存</h3>
+      <p>应用数据库长期保存 Google <code>sub</code>、已验证邮箱和展示名称。Google access token 只在当前 OAuth 流程中短暂用于身份确认；access token 与 refresh token 都不写入应用数据库，也不用于长期调用 Google API。DuskRain 自己的会话不赋予 Gmail、Drive、Contacts 或 Calendar 权限。</p>
+      <h3>共享</h3>
+      <p>Google 用户数据不会出售，也不会提供给广告平台或数据经纪商。承载 duskrain.cn 的服务器、网络及基础设施可能在提供服务所必需的范围内处理账户数据。法律明确要求或处理实际安全事件确有必要时，可能进行有限披露。</p>
+      <h3>删除</h3>
+      <p>使用注册邮箱提交账户删除请求并完成身份核实后，请求会覆盖 DuskRain 保存的 Google <code>sub</code>、已验证邮箱和展示名称。撤销 Google 第三方授权不会自动删除已创建的 DuskRain 账户；如需删除账户，请使用本政策列明的联系渠道。</p>
+      <p>DuskRain Community 对从 Google APIs 获得的信息的使用和转移，将遵循 <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a> 中适用的要求，包括 Limited Use 要求。</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>3. 我们为什么使用这些数据</h2>
+      <ul>
+        <li>创建、验证和维护 DuskRain Community 账户及登录会话；</li>
+        <li>展示公开昵称、个人资料、留言与回复；</li>
+        <li>发送邮箱验证和密码重置邮件；</li>
+        <li>防止批量注册、暴力破解、垃圾信息、冒用和其他滥用；</li>
+        <li>处理账户支持及访问、更正、导出或删除请求；</li>
+        <li>排查故障、处理安全事件，并在确有要求时履行适用法律义务。</li>
+      </ul>
+      <p>DuskRain Community 不出售或出租个人数据，不使用账户数据进行定向广告，也不向数据经纪商提供 Google 或 GitHub 登录数据。</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>4. 第三方服务与邮件投递</h2>
+      <ul>
+        <li><strong>Google：</strong>Google OAuth 身份验证，以及 Gmail SMTP 系统邮件投递；</li>
+        <li><strong>GitHub：</strong>GitHub OAuth 身份验证；</li>
+        <li><strong>基础设施服务：</strong>承载 duskrain.cn 所需的服务器、网络及相关基础设施；</li>
+        <li><strong>法律与安全：</strong>适用法律明确要求，或处理实际安全事件、保护用户或服务确有必要时的有限处理。</li>
+      </ul>
+      <p>Google OAuth 用于账户登录；Gmail SMTP 仅是 DuskRain 发送邮箱验证和密码重置邮件的出站通道。两者是独立流程，SMTP 不读取用户 Gmail，也不涉及 Gmail API scope。为完成投递，收件地址和相应系统邮件内容会经由该邮件服务传输。</p>
+      <p>Google、GitHub 和基础设施提供商受各自条款与隐私政策约束。DuskRain Community 与 Google、GitHub 相互独立，不代表这些平台的赞助或背书。</p>
+    </section>
+
+    <section class="policy-card" id="cookies">
+      <h2>5. Cookie、会话与一次性链接</h2>
+      <p>服务只使用登录、CSRF 和安全保护所必需的第一方 Cookie，不做跨站广告追踪。会话与 CSRF Cookie 使用 Secure、HttpOnly 和 SameSite 限制。</p>
+      <ul>
+        <li>普通登录会话：最长约 12 小时；</li>
+        <li>“保持登录”：最长约 90 天；</li>
+        <li>邮箱验证链接：约 24 小时；</li>
+        <li>密码重置链接：约 1 小时；</li>
+        <li>OAuth 登录临时状态：约 10 分钟。</li>
+      </ul>
+      <p>这些期限表示会话或链接何时失效，并非所有相关安全记录的统一删除时间。退出、修改密码、撤销会话或发现安全风险时，会话可能提前失效。</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>6. 保存与删除</h2>
+      <p>账户存在期间，我们保存维持账户所需的邮箱、公开昵称、密码哈希及第三方身份标识。密码变更后，新 Argon2id 哈希替代原密码哈希；登录会话和一次性流程按前述期限失效。</p>
+      <p>删除请求会在合理的实际处理范围内完成。为处理真实安全事件、争议或适用法律义务确有必要时，有限信息可能只在必要范围内继续处理。我们不承诺与实际系统不一致的统一固定删除天数。</p>
+      <p>如果删除请求还涉及公开留言或回复，请在邮件中指出具体内容或页面。账户身份数据的删除无法移除已被其他用户复制、转载、缓存或由第三方索引的副本。</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>7. 你的选择与数据请求</h2>
+      <p>账户中心支持修改公开昵称、更改密码和退出其他设备。你也可以在 Google 或 GitHub 账户设置中撤销第三方授权。</p>
+      <p>如需访问、更正、导出或删除账户数据，请使用注册邮箱发送邮件至 <a href="mailto:prdusk.com@gmail.com?subject=DuskRain%20%E6%95%B0%E6%8D%AE%E8%AF%B7%E6%B1%82">prdusk.com@gmail.com</a>，主题注明“DuskRain 数据请求”。为防止冒用，我们可能要求确认注册邮箱或账户控制权，并只请求完成核实所必需的信息。</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>8. 安全</h2>
+      <p>我们采用 HTTPS、Argon2id 密码哈希、最小权限 OAuth、带有限有效期的会话与验证流程、安全 Cookie、请求限速、密钥哈希和必要审计等措施。这些措施用于降低风险，但任何互联网服务都无法保证绝对安全。如发现账户冒用或安全问题，请及时联系我们。</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>9. 政策更新与联系</h2>
+      <p>账户功能、第三方登录、数据字段、Cookie、邮件系统或数据处理方式发生实质变化时，我们会更新本政策和生效日期。若未来需要新的 Google 数据类型或 scope，我们会先更新说明并重新取得必要授权，不会把现有授权扩大解释为对其他 Google 内容的许可。</p>
+      <p>隐私、账户数据、访问、更正、导出、删除或安全问题：<a href="mailto:prdusk.com@gmail.com">prdusk.com@gmail.com</a></p>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© 2026 DuskRain · Updated 2026-08-25</span><div class="footer-links"><a href="/community/">Community</a><a href="/privacy/">Privacy</a><a href="/privacy/en/">English</a><a href="/terms/">Terms</a><a href="mailto:prdusk.com@gmail.com">Contact</a></div></footer>
+</body>
+</html>

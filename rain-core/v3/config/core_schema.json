@@ -1,0 +1,17 @@
+{
+  "project": "DuskRain Rain Core V3",
+  "units": "meters",
+  "nominal_outer_diameter_m": 0.82,
+  "coordinate_system": { "front_plane": "XY", "front_axis": "+Z" },
+  "practice_arms": {
+    "P01": { "angle_deg": 198, "semantic": "tool_development" },
+    "P02": { "angle_deg": 112, "semantic": "research_validation" },
+    "P03": { "angle_deg": 28, "semantic": "interface_experience" },
+    "P04": { "angle_deg": 292, "semantic": "deploy_boundary" }
+  },
+  "boundaries": {
+    "B01": { "semantic": "open", "sector_deg": [145, 225] },
+    "B02": { "semantic": "quiet", "sector_deg": [25, 120] },
+    "B03": { "semantic": "private", "sector_deg": [255, 350] }
+  }
+}

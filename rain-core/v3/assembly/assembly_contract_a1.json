@@ -1,0 +1,61 @@
+{
+  "id": "RC_V3_ASSEMBLY_1",
+  "title": "Rain Core / four-channel precipitation signal conditioner",
+  "units": "meters",
+  "design_rule": "A part is visible only when its load path, locating interface, retention method and service release path are named. Explode offsets are generated from released interfaces, never from visual spacing.",
+  "system_story": "A grounded central conditioner distributes rotary motion and protected signal routing to four identical mounting stations. Their interchangeable end modules capture, filter, meter and discharge rain-signal samples.",
+  "datums": {
+    "D0": "base plate centre and assembly origin",
+    "D1": "main shaft axis +Z",
+    "D2-D5": "four radial station axes at 45, 135, 225 and 315 degrees",
+    "D6": "front service plane, normal +Z"
+  },
+  "fixed_ground": "PRT_G01_BASE_PLATE",
+  "interfaces": [
+    {"id":"IF01_BEARING_REAR","kind":"cylindrical press fit","mates":"PRT_G01_BASE_PLATE <> PRT_D01_REAR_BEARING","purpose":"locates the rear shaft support concentrically"},
+    {"id":"IF02_BEARING_FRONT","kind":"cylindrical press fit","mates":"PRT_G02_FRONT_HOUSING <> PRT_D02_FRONT_BEARING","purpose":"locates the front shaft support concentrically"},
+    {"id":"IF03_SHAFT","kind":"coaxial running fit","mates":"PRT_D01_REAR_BEARING + PRT_D02_FRONT_BEARING <> PRT_D03_MAIN_SHAFT","purpose":"constrains radial motion while permitting rotation"},
+    {"id":"IF04_ROTOR","kind":"keyed hub + axial clamp","mates":"PRT_D03_MAIN_SHAFT <> PRT_D04_ROTOR","purpose":"transmits torque without slip"},
+    {"id":"IF05_MANIFOLD","kind":"four-bolt flange + two dowel pins","mates":"PRT_D04_ROTOR <> PRT_M01_MANIFOLD","purpose":"sets angular phase and carries four station loads"},
+    {"id":"IF06_STATION","kind":"two-bolt rail saddle","mates":"PRT_M01_MANIFOLD <> station yokes","purpose":"repeats the same mechanical interface at all four stations"},
+    {"id":"IF07_PIVOT","kind":"clevis, shoulder pin, retaining washer","mates":"station yoke <> station linkage","purpose":"one controlled rotary degree of freedom"},
+    {"id":"IF08_SLIDER","kind":"two parallel rails + carriage","mates":"station rail <> station carriage","purpose":"one controlled radial translation"},
+    {"id":"IF09_END_TOOL","kind":"bayonet flange + lock screw","mates":"station carriage <> channel tool","purpose":"allows maintenance replacement without disturbing the rail"},
+    {"id":"IF10_ROUTE","kind":"grommet, clamp, keyed connector","mates":"housing <> channel conduit <> end tool","purpose":"protects and restrains the signal route"}
+  ],
+  "joints": [
+    {"id":"J01","type":"fixed","a":"PRT_G01_BASE_PLATE","b":"PRT_G02_FRONT_HOUSING","dof":0,"retention":"six front-face screws"},
+    {"id":"J02","type":"revolute","a":"PRT_G01_BASE_PLATE","b":"PRT_D03_MAIN_SHAFT","axis":"D1","limits_deg":[-180,180],"retention":"two bearing seats and front locknut"},
+    {"id":"J03","type":"fixed","a":"PRT_D03_MAIN_SHAFT","b":"PRT_D04_ROTOR","dof":0,"retention":"key and axial clamp"},
+    {"id":"J04","type":"fixed","a":"PRT_D04_ROTOR","b":"PRT_M01_MANIFOLD","dof":0,"retention":"four bolts plus two dowels"},
+    {"id":"J05-08","type":"revolute","a":"station yoke","b":"station linkage","axis":"station pivot axis +Z","limits_deg":[-24,24],"retention":"shoulder pin, washer, circlip"},
+    {"id":"J09-12","type":"slider","a":"station rail","b":"station carriage","axis":"station radial axis","limits_m":[0,0.09],"retention":"carriage end stops"},
+    {"id":"J13-16","type":"fixed service interface","a":"station carriage","b":"channel tool","dof":0,"retention":"bayonet rotation and lock screw"}
+  ],
+  "subassemblies": [
+    {"id":"ASY_GROUND","role":"carries every reaction load into one grounded base","parts":["PRT_G01_BASE_PLATE","PRT_G02_FRONT_HOUSING","PRT_G03_SERVICE_COVER","PRT_G04_FASTENER_RING"]},
+    {"id":"ASY_DRIVE","role":"converts shaft rotation into a phased four-station flange","parts":["PRT_D01_REAR_BEARING","PRT_D02_FRONT_BEARING","PRT_D03_MAIN_SHAFT","PRT_D04_ROTOR","PRT_D05_LOCKNUT"]},
+    {"id":"ASY_MANIFOLD","role":"indexes the four station interfaces and carries protected central routing","parts":["PRT_M01_MANIFOLD","PRT_M02_DOWEL_PAIR","PRT_M03_BOLT_CIRCLE","PRT_M04_ROUTE_GROMMET"]},
+    {"id":"ASY_CH01_CAPTURE","role":"capture station","parts":["PRT_C01_YOKE","PRT_C01_PIVOT_PIN","PRT_C01_LINK","PRT_C01_RAIL","PRT_C01_CARRIAGE","PRT_C01_TOOL","PRT_C01_CONDUIT"]},
+    {"id":"ASY_CH02_FILTER","role":"filter station","parts":["PRT_C02_YOKE","PRT_C02_PIVOT_PIN","PRT_C02_LINK","PRT_C02_RAIL","PRT_C02_CARRIAGE","PRT_C02_TOOL","PRT_C02_CONDUIT"]},
+    {"id":"ASY_CH03_METER","role":"meter station","parts":["PRT_C03_YOKE","PRT_C03_PIVOT_PIN","PRT_C03_LINK","PRT_C03_RAIL","PRT_C03_CARRIAGE","PRT_C03_TOOL","PRT_C03_CONDUIT"]},
+    {"id":"ASY_CH04_OUTPUT","role":"output station","parts":["PRT_C04_YOKE","PRT_C04_PIVOT_PIN","PRT_C04_LINK","PRT_C04_RAIL","PRT_C04_CARRIAGE","PRT_C04_TOOL","PRT_C04_CONDUIT"]},
+    {"id":"ASY_BOUNDARY","role":"a guard ring mounted by station standoffs, not an independent ornament","parts":["PRT_B01_GUARD_RING","PRT_B02_STANDOFF_SET","PRT_B03_DRAIN_SPOUT"]}
+  ],
+  "service_sequence": [
+    "remove service-cover screws and lift PRT_G03_SERVICE_COVER on +D6; this reveals the front locknut and manifold fasteners",
+    "unlock each bayonet tool and remove it on its station radial axis; conduit connector is unplugged before the tool clears the carriage",
+    "remove carriage end stop, slide carriage along its two rails, then withdraw pivot pin along +D1 to release the linkage",
+    "remove station saddle bolts; lift each complete yoke/rail assembly normal to the manifold flange",
+    "remove manifold bolt circle, pull its locating dowels along D1, then lift the manifold on +D6",
+    "remove front locknut, withdraw shaft/rotor along +D6; bearings remain in their press-fit seats unless a bearing service is required",
+    "only then remove the front housing from the grounded base"
+  ],
+  "acceptance": [
+    "every rotary part has an axis, radial support and axial retention",
+    "every rail has two guide elements, a carriage and two end stops",
+    "every removable module has a fastener release before its extraction direction",
+    "every cable or fluid route terminates in a connector and is restrained by a clamp or grommet",
+    "the exploded storyboard follows the reverse of a valid assembly sequence"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "duskrain-rain-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic SVG source and preview tooling for the DuskRain Rain Core.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "generate:boundary": "tsx src/generate-boundary.ts",
+    "generate:index": "tsx src/generate-index-ring.ts",
+    "generate:rain": "tsx src/generate-rain-vector.ts",
+    "generate:complete": "tsx src/generate-complete-layers.ts",
+    "generate": "npm run generate:boundary && npm run generate:index && npm run generate:rain && npm run generate:complete",
+    "dev": "vite --host 127.0.0.1",
+    "check": "npm run verify:toolchain && npm run test:boundary && npm run test:index && npm run test:rain && npm run test:complete && tsc --noEmit",
+    "build": "npm run check && npm run generate && vite build",
+    "build:v4": "vite build --mode v4",
+    "preview": "vite preview --host 127.0.0.1",
+    "verify:toolchain": "tsx src/verify-toolchain.ts",
+    "test:boundary": "tsx tests/boundary.spec.ts",
+    "test:index": "tsx tests/index-ring.spec.ts",
+    "test:rain": "tsx tests/rain-vector.spec.ts",
+    "test:complete": "tsx tests/complete-layers.spec.ts",
+    "test:visual": "playwright test"
+  },
+  "dependencies": {
+    "@svgdotjs/svg.js": "3.2.8",
+    "animejs": "^4.5.0",
+    "svgdom": "0.1.28",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@types/node": "24.13.3",
+    "@types/svgdom": "0.1.2",
+    "@types/three": "^0.185.0",
+    "svgo": "4.0.2",
+    "tsx": "4.23.12",
+    "typescript": "7.0.2",
+    "vite": "8.2.2"
+  }
+}
