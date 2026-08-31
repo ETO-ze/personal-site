@@ -712,6 +712,190 @@ h1 {
   color: var(--danger);
 }
 
+.inbox-panel {
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(21, 82, 105, 0.13), rgba(3, 9, 23, 0.58));
+}
+
+.inbox-heading {
+  margin-bottom: 16px;
+}
+
+.unread-badge {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border: 1px solid rgba(142, 240, 192, 0.28);
+  border-radius: 999px;
+  background: rgba(142, 240, 192, 0.08);
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.inbox-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.72fr) minmax(0, 1.28fr);
+  min-height: 260px;
+  overflow: hidden;
+  border: 1px solid rgba(126, 193, 255, 0.11);
+  border-radius: 15px;
+  background: rgba(1, 6, 17, 0.36);
+}
+
+.inbox-list {
+  display: grid;
+  max-height: 360px;
+  align-content: start;
+  overflow-y: auto;
+  border-right: 1px solid rgba(126, 193, 255, 0.11);
+  scrollbar-color: rgba(126, 213, 255, 0.28) transparent;
+}
+
+.inbox-message {
+  position: relative;
+  display: grid;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 0;
+  border-bottom: 1px solid rgba(126, 193, 255, 0.09);
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.inbox-message:hover,
+.inbox-message:focus-visible,
+.inbox-message.is-active {
+  background: rgba(103, 183, 255, 0.09);
+}
+
+.inbox-message.is-active::after {
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  right: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--cyan);
+  content: "";
+}
+
+.inbox-message-top {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inbox-message-top strong {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inbox-message.is-unread .inbox-message-top strong {
+  color: var(--cyan);
+  font-weight: 750;
+}
+
+.inbox-message.is-unread .inbox-message-top strong::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 9px rgba(142, 240, 192, 0.55);
+  content: "";
+  vertical-align: 1px;
+}
+
+.inbox-message-top time {
+  flex: 0 0 auto;
+  color: #667693;
+  font-size: 8px;
+}
+
+.inbox-message-excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.inbox-empty {
+  margin: 0;
+  padding: 28px 15px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.message-detail {
+  min-width: 0;
+  padding: 21px;
+}
+
+.message-detail h4 {
+  margin: 8px 0 13px;
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+
+.message-detail > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.message-detail .message-detail-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-detail-link {
+  display: inline-flex;
+  margin-top: 18px;
+  padding: 8px 11px;
+  border: 1px solid rgba(169, 235, 255, 0.25);
+  border-radius: 10px;
+  background: rgba(103, 183, 255, 0.08);
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.message-detail-link:hover,
+.message-detail-link:focus-visible {
+  border-color: var(--line-strong);
+  outline: none;
+}
+
+.owner-tools {
+  display: grid;
+  gap: 8px;
+}
+
+.owner-tools[hidden] {
+  display: none;
+}
+
+.owner-tools .settings-title {
+  margin-bottom: 6px;
+}
+
 .admin-entry {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -911,6 +1095,20 @@ h1 {
   .session-actions {
     grid-template-columns: 1fr;
     align-items: stretch;
+  }
+
+  .inbox-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .inbox-list {
+    max-height: 260px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(126, 193, 255, 0.11);
+  }
+
+  .message-detail {
+    min-height: 210px;
   }
 
   .service-card {

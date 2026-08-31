@@ -9,8 +9,9 @@ from http.client import HTTPConnection
 from http.cookies import SimpleCookie
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
+from unittest.mock import patch
 
-from auth_core import Config, MemoryMailer
+from auth_core import Config, Mailer, MemoryMailer
 from auth_core import AuthService
 from oauth_providers import OAuthIdentity
 from server import AuthHTTPServer
@@ -164,7 +165,7 @@ class AuthHTTPTests(unittest.TestCase):
     def test_health_config_and_anonymous_session(self) -> None:
         status, headers, payload = self.request("GET", "/healthz")
         self.assertEqual(status, 200)
-        self.assertEqual(payload["version"], "2.6.0")
+        self.assertEqual(payload["version"], "2.7.0")
         self.assertIn("no-store", headers["Cache-Control"])
 
         status, _, payload = self.request("GET", "/config")
@@ -177,6 +178,57 @@ class AuthHTTPTests(unittest.TestCase):
         status, _, payload = self.request("GET", "/session")
         self.assertEqual(status, 200)
         self.assertFalse(payload["authenticated"])
+
+    def test_real_mailer_batches_recipients_without_exposing_addresses(self) -> None:
+        class FakeSMTP:
+            instances: list["FakeSMTP"] = []
+
+            def __init__(self, *args, **kwargs) -> None:
+                self.sent = []
+                self.instances.append(self)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, exc_type, exc, traceback) -> None:
+                return None
+
+            def login(self, username: str, password: str) -> None:
+                self.login_pair = (username, password)
+
+            def send_message(self, message) -> None:
+                self.sent.append(message)
+
+        config = Config(
+            database_path=Path(self.temporary.name) / "mailer.sqlite3",
+            secret=b"unit-test-secret-that-is-longer-than-thirty-two-bytes",
+            smtp_mode="smtp",
+            smtp_host="smtp.example.com",
+            smtp_username="sender@example.com",
+            smtp_password="test-only-password",
+            smtp_from="sender@example.com",
+        )
+        mailer = Mailer(config)
+        transaction = {
+            "id": "11111111-1111-1111-1111-111111111111",
+            "transaction_type": "buy",
+            "symbol": "NVDA",
+            "quantity": "2",
+            "unit_price": "100",
+            "fee": "0",
+            "tax": "0",
+            "trade_date": "2026-08-31",
+            "trade_time": "18:30",
+        }
+        with patch("auth_core.smtplib.SMTP_SSL", FakeSMTP):
+            result = mailer.send_investment_trade(
+                ["first@example.com", "second@example.com"], "股神泽菲特持仓", transaction
+            )
+        self.assertEqual(result, {"delivered": 2, "failed": 0})
+        self.assertEqual(len(FakeSMTP.instances), 1)
+        sent = FakeSMTP.instances[0].sent
+        self.assertEqual([message["To"] for message in sent], ["first@example.com", "second@example.com"])
+        self.assertTrue(all("," not in message["To"] for message in sent))
 
     def test_unsafe_requests_require_origin_and_csrf(self) -> None:
         status, _, payload = self.request(
@@ -673,7 +725,7 @@ class AuthHTTPTests(unittest.TestCase):
             {"account_id": account["id"], "transaction_type": "deposit", "trade_date": "2026-08-20", "amount": "500"},
         )
         self.assertEqual(status, 201)
-        self.assertEqual(deposit["notification"], "skipped")
+        self.assertEqual(deposit["notification"]["status"], "skipped")
         self.assertEqual(self.mailer.messages, [])
 
         status, _, bought = self.request(
@@ -682,14 +734,16 @@ class AuthHTTPTests(unittest.TestCase):
             {
                 "account_id": account["id"], "transaction_type": "buy", "trade_date": "2026-08-20",
                 "symbol": "NVDA", "quantity": "2", "unit_price": "100", "fee_mode": "auto", "tax": "0",
+                "send_email": True, "notification_recipients": ["second@example.com"],
             },
         )
         self.assertEqual(status, 201)
-        self.assertEqual(bought["notification"], "sent")
+        self.assertEqual(bought["notification"]["status"], "sent")
+        self.assertEqual(bought["notification"]["recipient_count"], 1)
         self.assertEqual(len(self.mailer.messages), 1)
         self.assertEqual(self.mailer.messages[0]["type"], "investment_trade")
         self.assertEqual(self.mailer.messages[0]["account_name"], account["name"])
-        self.assertEqual(self.mailer.messages[0]["recipients"], "owner@example.com,second@example.com")
+        self.assertEqual(self.mailer.messages[0]["recipients"], "second@example.com")
 
         transaction = bought["transaction"]
         status, _, _ = self.request(
@@ -702,6 +756,172 @@ class AuthHTTPTests(unittest.TestCase):
         )
         self.assertEqual(status, 200)
         self.assertEqual(len(self.mailer.messages), 1)
+
+        status, _, silent = self.request(
+            "POST",
+            "/admin/investment/transactions",
+            {
+                "account_id": account["id"], "transaction_type": "buy", "trade_date": "2026-08-21",
+                "symbol": "AAPL", "quantity": "1", "unit_price": "90", "fee_mode": "auto", "tax": "0",
+                "send_email": False, "notification_recipients": ["owner@example.com"],
+            },
+        )
+        self.assertEqual(status, 201)
+        self.assertEqual(silent["notification"]["status"], "skipped")
+        self.assertEqual(len(self.mailer.messages), 1)
+
+        status, _, unknown = self.request(
+            "POST",
+            "/admin/investment/transactions",
+            {
+                "account_id": account["id"], "transaction_type": "buy", "trade_date": "2026-08-22",
+                "symbol": "KO", "quantity": "1", "unit_price": "60", "fee_mode": "auto", "tax": "0",
+                "send_email": True, "notification_recipients": ["unknown@example.com"],
+            },
+        )
+        self.assertEqual(status, 400)
+        self.assertEqual(unknown["error"], "unknown_notification_recipient")
+
+    def test_owner_can_publish_targeted_site_messages_and_members_can_read_them(self) -> None:
+        self.register_and_verify()
+        status, _, denied = self.request("GET", "/admin/messages")
+        self.assertEqual(status, 403)
+        with self.auth.database.connect() as connection:
+            connection.execute("UPDATE users SET role = 'owner' WHERE email = ?", ("rain@example.com",))
+        self.mailer.messages.clear()
+
+        status, _, admin = self.request("GET", "/admin/messages")
+        self.assertEqual(status, 200)
+        self.assertEqual(len(admin["users"]), 1)
+        owner_id = admin["users"][0]["id"]
+
+        status, _, invalid_title = self.request(
+            "POST",
+            "/admin/messages",
+            {
+                "title": "无效标题\nBcc: other@example.com",
+                "body": "标题不能包含换行。",
+                "status": "published",
+                "send_email_on_publish": True,
+            },
+        )
+        self.assertEqual(status, 400)
+        self.assertEqual(invalid_title["error"], "invalid_site_message_title")
+
+        status, _, invalid_link = self.request(
+            "POST",
+            "/admin/messages",
+            {
+                "title": "无效链接",
+                "body": "反斜杠不能伪装成站内链接。",
+                "link_url": "/\\evil.example/path",
+                "status": "draft",
+            },
+        )
+        self.assertEqual(status, 400)
+        self.assertEqual(invalid_link["error"], "invalid_site_message_link")
+
+        owner_cookies = dict(self.cookies)
+        owner_csrf = self.csrf
+        self.cookies = {}
+        self.csrf = ""
+        self.establish_csrf()
+        status, _, _ = self.request(
+            "POST",
+            "/register",
+            {
+                "display_name": "旁观会员",
+                "email": "observer@example.com",
+                "password": GOOD_PASSWORD,
+            },
+        )
+        self.assertEqual(status, 202)
+        observer_token = self.mailer.messages[-1]["token"]
+        status, _, _ = self.request("POST", "/verify-email", {"token": observer_token})
+        self.assertEqual(status, 200)
+        observer_cookies = dict(self.cookies)
+        observer_csrf = self.csrf
+        self.cookies = owner_cookies
+        self.csrf = owner_csrf
+        self.mailer.messages.clear()
+
+        status, _, draft = self.request(
+            "POST",
+            "/admin/messages",
+            {
+                "title": "本周投资记录",
+                "body": "新的持仓记录已经更新。\n请登录账户中心查看。",
+                "link_url": "/account/investment/",
+                "audience": "selected",
+                "selected_user_ids": [owner_id],
+                "status": "draft",
+                "send_email_on_publish": True,
+            },
+        )
+        self.assertEqual(status, 201)
+        self.assertEqual(draft["message"]["status"], "draft")
+        self.assertEqual(draft["notification"]["status"], "skipped")
+        self.assertEqual(self.mailer.messages, [])
+
+        status, _, inbox = self.request("GET", "/messages")
+        self.assertEqual(status, 200)
+        self.assertEqual(inbox["messages"], [])
+
+        message_id = draft["message"]["id"]
+        status, _, published = self.request(
+            "PATCH",
+            f"/admin/messages/{message_id}",
+            {
+                "title": "本周投资记录",
+                "body": "新的持仓记录已经更新。\n请登录账户中心查看。",
+                "link_url": "/account/investment/",
+                "audience": "selected",
+                "selected_user_ids": [owner_id],
+                "status": "published",
+                "send_email_on_publish": True,
+            },
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(published["notification"]["status"], "sent")
+        self.assertEqual(published["notification"]["recipient_count"], 1)
+        self.assertEqual(self.mailer.messages[-1]["type"], "site_message")
+
+        status, _, inbox = self.request("GET", "/messages")
+        self.assertEqual(status, 200)
+        self.assertEqual(inbox["unread_count"], 1)
+        self.assertFalse(inbox["messages"][0]["is_read"])
+        self.assertEqual(inbox["messages"][0]["title"], "本周投资记录")
+        self.assertNotIn("audience", inbox["messages"][0])
+        self.assertNotIn("email_delivery_count", inbox["messages"][0])
+
+        status, _, read = self.request("PATCH", f"/messages/{message_id}/read", {})
+        self.assertEqual(status, 200)
+        self.assertTrue(read["ok"])
+        status, _, inbox = self.request("GET", "/messages")
+        self.assertEqual(status, 200)
+        self.assertEqual(inbox["unread_count"], 0)
+        self.assertTrue(inbox["messages"][0]["is_read"])
+
+        status, _, conflict = self.request(
+            "PATCH",
+            f"/admin/messages/{message_id}",
+            {
+                "title": "本周投资记录", "body": "不能退回草稿", "link_url": "",
+                "audience": "all", "selected_user_ids": [], "status": "draft",
+                "send_email_on_publish": False,
+            },
+        )
+        self.assertEqual(status, 409)
+        self.assertEqual(conflict["error"], "published_message_cannot_be_draft")
+
+        self.cookies = observer_cookies
+        self.csrf = observer_csrf
+        status, _, observer_inbox = self.request("GET", "/messages")
+        self.assertEqual(status, 200)
+        self.assertEqual(observer_inbox["messages"], [])
+        status, _, hidden = self.request("PATCH", f"/messages/{message_id}/read", {})
+        self.assertEqual(status, 404)
+        self.assertEqual(hidden["error"], "site_message_not_found")
 
     def test_google_oauth_pkce_login_and_state_replay_rejection(self) -> None:
         status, headers, _ = self.request("GET", "/oauth/google/start?next=%2Faccount%2F")

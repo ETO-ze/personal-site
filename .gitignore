@@ -4,6 +4,8 @@ output/
 __pycache__/
 *.py[cod]
 .venv/
+.local-data/
+wheelhouse/
 migration-private/
 *.log
 *.sqlite3

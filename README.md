@@ -5,11 +5,31 @@ DuskRain personal main site and system entry page.
 
 ## Local preview
 
-On Windows, double-click `Start DuskRain.cmd`. The launcher starts a local
-static server and opens `http://127.0.0.1:8787/` in the default browser.
+On Windows, install Python 3.10 or newer from python.org, then double-click
+`Start DuskRain.cmd`. The first run creates an isolated Python environment,
+installs the one pinned dependency, prepares a local SQLite database, and asks
+whether to create a local owner account. It then opens
+`http://127.0.0.1:8787/` in the default browser.
 
-The preview requires only Windows PowerShell. No Node.js or Python installation
-is required.
+The USB migration package also carries a `wheelhouse/` dependency cache, so its
+first start can install the account dependency without downloading it again.
+
+The launcher serves the complete `site/` tree and forwards `/api/auth/*` to the
+loopback-only account service on the same browser origin. Login, the investment
+dashboard, its hidden owner tools, and site messages therefore work without a
+production server. Local runtime files are kept in `.local-data/`; the Python
+environment is kept in `.venv/`. Both directories are ignored by Git.
+
+Double-click `Stop DuskRain.cmd` to stop both local processes. Starting again
+reuses the local database. For a static-pages-only preview, run
+`scripts\serve-static.ps1` directly.
+
+Local email delivery is deliberately disabled, email verification is bypassed
+only for this loopback development runtime, and OAuth/Longbridge credentials
+are not configured. A fresh random signing secret is generated in memory each
+time the launcher starts, so existing browser sessions are logged out after a
+restart. Production secrets, SMTP app passwords, SSH keys, and the production
+database are never included in the repository or portable source backup.
 
 ## Layout
 

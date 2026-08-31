@@ -36,6 +36,30 @@
 .fee-preview span { color: var(--muted); }
 .fee-preview strong { color: var(--ink); margin-left: 5px; }
 .fee-preview small { width: 100%; color: var(--muted); }
+.trade-delivery { margin-top: 16px; padding: 18px; border: 1px solid rgba(109,231,215,.2); border-radius: 16px; background: linear-gradient(135deg, rgba(109,231,215,.07), rgba(93,130,255,.04)); }
+.trade-delivery[hidden] { display: none; }
+.trade-delivery-heading, .notification-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.trade-delivery-heading h3 { margin: 3px 0 0; font-family: Georgia, serif; font-size: 23px; font-weight: 400; }
+.trade-delivery > p { margin: 12px 0 16px; color: var(--muted); font-size: 10px; line-height: 1.65; }
+.switch-control { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--ink); font-size: 11px; }
+.switch-control input { position: absolute; opacity: 0; pointer-events: none; }
+.switch-control > span { position: relative; width: 38px; height: 21px; border: 1px solid var(--line); border-radius: 999px; background: rgba(3,13,16,.82); transition: background .18s ease, border-color .18s ease; }
+.switch-control > span::after { position: absolute; top: 3px; left: 3px; width: 13px; height: 13px; border-radius: 50%; background: var(--muted); content: ""; transition: transform .18s ease, background .18s ease; }
+.switch-control input:checked + span { border-color: rgba(109,231,215,.62); background: rgba(109,231,215,.2); }
+.switch-control input:checked + span::after { transform: translateX(17px); background: var(--cyan); }
+.switch-control input:focus-visible + span { box-shadow: 0 0 0 3px rgba(109,231,215,.12); }
+.recipient-picker { min-width: 0; margin: 0; padding: 0; border: 0; }
+.recipient-picker legend { margin-bottom: 9px; color: var(--muted); font-size: 10px; }
+.recipient-picker > div { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; transition: opacity .18s ease; }
+.recipient-picker > div.is-disabled { opacity: .48; }
+.recipient-picker label { display: grid; grid-template-columns: 16px minmax(0,1fr); align-items: center; gap: 9px; min-width: 0; padding: 10px 11px; border: 1px solid var(--line); border-radius: 11px; background: rgba(3,13,16,.5); cursor: pointer; }
+.recipient-picker input { position: absolute; opacity: 0; pointer-events: none; }
+.recipient-picker label > span { display: grid; width: 16px; height: 16px; place-items: center; border: 1px solid var(--line); border-radius: 5px; }
+.recipient-picker input:checked + span { border-color: var(--cyan); background: rgba(109,231,215,.18); }
+.recipient-picker input:checked + span::after { width: 7px; height: 4px; border-bottom: 2px solid var(--cyan); border-left: 2px solid var(--cyan); content: ""; transform: translateY(-1px) rotate(-45deg); }
+.recipient-picker input:focus-visible + span { box-shadow: 0 0 0 3px rgba(109,231,215,.12); }
+.recipient-picker b { overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-size: 10px; font-weight: 500; white-space: nowrap; }
+.recipient-empty { grid-column: 1 / -1; margin: 0; padding: 12px; border: 1px dashed var(--line); border-radius: 11px; color: var(--muted); font-size: 10px; }
 .save-button, .quiet-button { cursor: pointer; border-radius: 999px; }
 .save-button { width: 100%; padding: 13px 20px; color: #05201c; background: var(--cyan); border: 0; font-weight: 700; }
 .save-button:disabled { opacity: .5; cursor: wait; }
@@ -48,6 +72,8 @@
 .account-note { color: var(--muted); line-height: 1.7; font-size: 11px; margin: 22px 0 0; }
 .notification-form { margin-top: 28px; padding-top: 26px; border-top: 1px solid var(--line); }
 .notification-form h3 { margin: 0 0 18px; font-family: Georgia, serif; font-size: 24px; font-weight: 400; }
+.notification-heading h3 { margin-bottom: 18px; }
+.notification-heading > span { flex: 0 0 auto; padding: 5px 8px; border: 1px solid rgba(109,231,215,.2); border-radius: 999px; color: var(--cyan); background: rgba(109,231,215,.06); font-size: 9px; }
 .notification-form label { display: grid; gap: 8px; color: var(--muted); font-size: 11px; }
 .notification-form textarea { width: 100%; resize: vertical; color: var(--ink); background: rgba(3,13,16,.8); border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; outline: none; }
 .notification-form textarea:focus { border-color: rgba(109,231,215,.62); box-shadow: 0 0 0 3px rgba(109,231,215,.08); }
@@ -77,6 +103,7 @@
   .admin-shell { width: min(100% - 24px, 1240px); }
   .admin-overview { padding-top: 52px; }
   .account-balance-grid, .form-grid { grid-template-columns: 1fr; }
+  .recipient-picker > div { grid-template-columns: 1fr; }
   .full-field { grid-column: auto; }
   .transaction-editor, .account-editor { padding: 22px 17px; border-radius: 18px; }
   .history-heading { align-items: flex-start; }

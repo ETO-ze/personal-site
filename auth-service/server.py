@@ -218,6 +218,67 @@ class AuthHandler(BaseHTTPRequestHandler):
                 self._json(HTTPStatus.CREATED, payload)
                 return
 
+            if method in {"GET", "HEAD"} and path == "/messages":
+                self._json(
+                    HTTPStatus.OK,
+                    self.auth.list_site_messages(self._cookie(SESSION_COOKIE)),
+                    send_body=send_body,
+                )
+                return
+
+            if method in {"GET", "HEAD"} and path == "/admin/messages":
+                self._json(
+                    HTTPStatus.OK,
+                    self.auth.list_site_messages_admin(self._cookie(SESSION_COOKIE)),
+                    send_body=send_body,
+                )
+                return
+
+            if method == "POST" and path == "/admin/messages":
+                payload = self.auth.create_site_message(
+                    self._cookie(SESSION_COOKIE),
+                    self._read_json(),
+                    ip=self._client_ip(),
+                )
+                self._json(HTTPStatus.CREATED, payload)
+                return
+
+            message_parts = path.strip("/").split("/")
+            if (
+                method == "PATCH"
+                and len(message_parts) == 3
+                and message_parts[0] == "messages"
+                and message_parts[2] == "read"
+            ):
+                payload = self.auth.mark_site_message_read(
+                    self._cookie(SESSION_COOKIE),
+                    message_parts[1],
+                    ip=self._client_ip(),
+                )
+                self._json(HTTPStatus.OK, payload)
+                return
+
+            if (
+                method in {"PATCH", "DELETE"}
+                and len(message_parts) == 3
+                and message_parts[:2] == ["admin", "messages"]
+            ):
+                if method == "PATCH":
+                    payload = self.auth.update_site_message(
+                        self._cookie(SESSION_COOKIE),
+                        message_parts[2],
+                        self._read_json(),
+                        ip=self._client_ip(),
+                    )
+                else:
+                    payload = self.auth.delete_site_message(
+                        self._cookie(SESSION_COOKIE),
+                        message_parts[2],
+                        ip=self._client_ip(),
+                    )
+                self._json(HTTPStatus.OK, payload)
+                return
+
             backer_parts = path.strip("/").split("/")
             if (
                 method in {"PATCH", "DELETE"}
@@ -473,6 +534,8 @@ class AuthHandler(BaseHTTPRequestHandler):
                 "/admin/investment",
                 "/admin/investment/transactions",
                 "/admin/investment/notification-settings",
+                "/messages",
+                "/admin/messages",
             } or (len(oauth_parts) == 3 and oauth_parts[0] == "oauth"):
                 self._method_not_allowed()
                 return

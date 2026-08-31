@@ -8,7 +8,7 @@
     <title>Investment Control · DuskRain</title>
     <link rel="icon" href="/assets/favicon.ico" />
     <link rel="stylesheet" href="/account/investment/investment.css?v=20260829b" />
-    <link rel="stylesheet" href="/account/investment-d889d1f5240580696d85/admin.css?v=20260829d" />
+    <link rel="stylesheet" href="/account/investment-d889d1f5240580696d85/admin.css?v=20260831a" />
   </head>
   <body class="admin-body">
     <div class="admin-shell">
@@ -112,6 +112,24 @@
                 <span><i data-preview-fee-label>自动手续费</i> <strong data-preview-fee>$0.00</strong></span>
                 <small data-preview-copy>Trade25 买入佣金为 $0。</small>
               </div>
+              <section class="trade-delivery" data-trade-delivery aria-labelledby="trade-delivery-title">
+                <div class="trade-delivery-heading">
+                  <div>
+                    <p class="eyebrow">DELIVERY CONTROL</p>
+                    <h3 id="trade-delivery-title">本次邮件通知</h3>
+                  </div>
+                  <label class="switch-control">
+                    <input type="checkbox" name="send_email" checked />
+                    <span aria-hidden="true"></span>
+                    <b>发送邮件</b>
+                  </label>
+                </div>
+                <p>只影响本次新增买卖。你可以取消整封邮件，或只勾选需要收到这笔操作的地址。</p>
+                <fieldset class="recipient-picker">
+                  <legend>选择收件人</legend>
+                  <div data-transaction-recipients></div>
+                </fieldset>
+              </section>
               <p class="form-status" data-form-status aria-live="polite"></p>
               <button type="submit" class="save-button" data-save-button>保存流水</button>
             </form>
@@ -123,17 +141,20 @@
               <div data-account-editors></div>
               <p class="account-note">账户名称会同步到公开持仓页；原始现金余额不会公开。</p>
               <form class="notification-form" data-notification-form>
-                <div>
-                  <p class="eyebrow">TRADE EMAIL</p>
-                  <h3>买卖通知邮箱</h3>
+                <div class="notification-heading">
+                  <div>
+                    <p class="eyebrow">TRADE EMAIL</p>
+                    <h3>通知通讯录</h3>
+                  </div>
+                  <span data-notification-count>0 个地址</span>
                 </div>
                 <label>
                   <span>收件邮箱（每行一个，最多 10 个）</span>
                   <textarea name="recipients" rows="4" placeholder="name@example.com"></textarea>
                 </label>
-                <p>只在新增买入或卖出成功后发送；编辑、删除与批量导入不发送。邮件中的执行人为所选投资账户名称。</p>
+                <p>这里保存可选收件人。新增买入或卖出时可逐个选择；编辑、删除与批量导入不会发信。邮件执行人为所选投资账户名称。</p>
                 <p class="notification-status" data-notification-status aria-live="polite"></p>
-                <button type="submit" class="quiet-button">保存收件邮箱</button>
+                <button type="submit" class="quiet-button">保存通知通讯录</button>
               </form>
             </aside>
           </section>
@@ -151,6 +172,6 @@
         </div>
       </main>
     </div>
-    <script src="/account/investment-d889d1f5240580696d85/admin.js?v=20260829e"></script>
+    <script src="/account/investment-d889d1f5240580696d85/admin.js?v=20260831a"></script>
   </body>
 </html>

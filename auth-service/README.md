@@ -92,6 +92,17 @@ Investment ledger API:
 - The ledger stores USD transactions, calculates remaining cost and realized P&L with FIFO, and rejects overselling or edits that would invalidate later sells.
 - HSBC Trade25 buy brokerage is zero for the configured below-threshold workflow. Sell transactions automatically include the effective SEC fee and FINRA Trading Activity Fee; manual overrides remain available for statement corrections and ADR charges.
 - Market quotes are cached for 15 minutes by default. A stale cache or last transaction price is returned when the external quote source is unavailable.
+- New buy/sell requests may include a strict `send_email` boolean and a
+  `notification_recipients` list. Addresses must already exist in the owner-managed
+  notification allowlist; edits, deletes, imports, and non-trade records never send.
+
+Member message API:
+
+- `GET /api/auth/messages` returns the signed-in member's published messages and unread count.
+- `PATCH /api/auth/messages/{id}/read` marks an eligible message as read.
+- `/api/auth/admin/messages` is owner-only and supports drafts, publishing, editing, and deletion.
+- Messages can target every active member or selected user ids. Optional email delivery happens
+  only on the first draft-to-published transition, and recipients are delivered individually.
 
 OAuth profile images are stored as trusted HTTPS avatar URLs. User content is
 returned as plain JSON; both site clients render it as text rather than HTML.

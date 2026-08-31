@@ -36,7 +36,7 @@ from oauth_providers import OAuthClient, OAuthIdentity, OAuthProviderError
 
 
 SERVICE_NAME = "duskrain-auth"
-SERVICE_VERSION = "2.6.0"
+SERVICE_VERSION = "2.7.0"
 PASSWORD_MIN_LENGTH = 15
 PASSWORD_MAX_LENGTH = 128
 EMAIL_MAX_LENGTH = 254
@@ -54,6 +54,10 @@ INVESTMENT_QUANTITY_PLACES = 6
 INVESTMENT_PRICE_PLACES = 4
 INVESTMENT_AMOUNT_PLACES = 2
 INVESTMENT_DIVIDEND_PLACES = 6
+SITE_MESSAGE_TITLE_MAX_LENGTH = 96
+SITE_MESSAGE_BODY_MAX_LENGTH = 3000
+SITE_MESSAGE_LINK_MAX_LENGTH = 300
+SITE_MESSAGE_EMAIL_MAX_RECIPIENTS = 500
 INVESTMENT_TRANSACTION_TYPES = {
     "deposit",
     "withdrawal",
@@ -408,6 +412,42 @@ class Database:
                     created_at INTEGER NOT NULL
                 );
 
+                CREATE TABLE IF NOT EXISTS site_messages (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    public_id TEXT NOT NULL UNIQUE,
+                    author_user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+                    title TEXT NOT NULL,
+                    body TEXT NOT NULL,
+                    link_url TEXT NOT NULL DEFAULT '',
+                    audience TEXT NOT NULL CHECK (audience IN ('all', 'selected')),
+                    status TEXT NOT NULL CHECK (status IN ('draft', 'published')),
+                    send_email_on_publish INTEGER NOT NULL DEFAULT 0 CHECK (send_email_on_publish IN (0, 1)),
+                    published_at INTEGER,
+                    email_sent_at INTEGER,
+                    email_delivery_count INTEGER NOT NULL DEFAULT 0,
+                    created_at INTEGER NOT NULL,
+                    updated_at INTEGER NOT NULL
+                );
+
+                CREATE INDEX IF NOT EXISTS site_messages_status_published
+                    ON site_messages(status, published_at DESC, id DESC);
+
+                CREATE TABLE IF NOT EXISTS site_message_recipients (
+                    message_id INTEGER NOT NULL REFERENCES site_messages(id) ON DELETE CASCADE,
+                    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    PRIMARY KEY(message_id, user_id)
+                );
+
+                CREATE INDEX IF NOT EXISTS site_message_recipients_user
+                    ON site_message_recipients(user_id, message_id);
+
+                CREATE TABLE IF NOT EXISTS site_message_reads (
+                    message_id INTEGER NOT NULL REFERENCES site_messages(id) ON DELETE CASCADE,
+                    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    read_at INTEGER NOT NULL,
+                    PRIMARY KEY(message_id, user_id)
+                );
+
                 CREATE TABLE IF NOT EXISTS oauth_flows (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     provider TEXT NOT NULL CHECK (provider IN ('google', 'github')),
@@ -529,6 +569,7 @@ class Database:
                         (str(uuid.uuid4()), "HSBC Trade25 · B", 20, now, now),
                     ),
                 )
+            connection.execute("PRAGMA optimize")
             connection.commit()
         finally:
             connection.close()
@@ -628,7 +669,7 @@ class Mailer:
 
     def send_investment_trade(
         self, recipients: list[str], account_name: str, transaction: dict[str, Any]
-    ) -> None:
+    ) -> dict[str, int]:
         if self.config.smtp_mode == "disabled":
             raise RuntimeError("mail delivery is disabled")
         action = "买入" if transaction["transaction_type"] == "buy" else "卖出"
@@ -641,7 +682,7 @@ class Mailer:
         subject = f"DuskRain 投资操作通知｜{action} {symbol} × {quantity} 股"
         if self.config.smtp_mode == "log":
             print(f"investment mail recipients={len(recipients)} subject={subject!r}")
-            return
+            return {"delivered": len(recipients), "failed": 0}
 
         fields = [
             ("执行账户", account_name),
@@ -652,7 +693,11 @@ class Mailer:
             ("成交金额", f"${gross:,.2f}"),
             ("手续费", f"${fee:,.2f}"),
             ("税费", f"${tax:,.2f}"),
-            ("成交时间", f"{transaction['trade_date']} {transaction.get('trade_time') or '12:00'}"),
+            (
+                "成交时间",
+                f"{transaction['trade_date']} "
+                f"{transaction.get('trade_time') or datetime.now(timezone(timedelta(hours=8))).strftime('%H:%M')}",
+            ),
         ]
         plain_rows = "\n".join(f"{label}：{value}" for label, value in fields)
         html_rows = "".join(
@@ -662,27 +707,138 @@ class Mailer:
             )
             for label, value in fields
         )
-        message = EmailMessage()
-        message["Subject"] = subject
-        message["From"] = self.config.smtp_from
-        message["To"] = ", ".join(recipients)
-        message.set_content(f"DuskRain 投资操作通知\n\n{plain_rows}\n\n公开持仓：{self.config.base_url}/account/investment/")
-        message.add_alternative(
-            """<!doctype html><html lang="zh-CN"><body style="margin:0;background:#f2f5f9;font-family:Arial,'Microsoft YaHei',sans-serif;color:#142238">
-            <div style="padding:36px 16px"><div style="max-width:600px;margin:auto;background:#fff;border:1px solid #cbd5e1;border-radius:16px;overflow:hidden">
-              <div style="padding:25px 30px;background:#142238;color:#fff"><img src="https://duskrain.cn/black-hole/assets/logo.webp" alt="DuskRain" width="42" height="42" style="vertical-align:middle;border-radius:10px"><strong style="margin-left:12px;font-size:18px">DuskRain</strong></div>
-              <div style="padding:32px 30px"><p style="margin:0 0 8px;color:#007a9d;font-size:12px;letter-spacing:.14em;font-weight:700">INVESTMENT ACTIVITY</p>
-              <h1 style="margin:0 0 10px;font-size:28px">{action} {symbol}</h1><p style="margin:0 0 22px;color:#42566f;line-height:1.7">一笔投资账户操作已成功写入 FIFO 账本。</p>
-              <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px">{rows}</table>
-              <p style="margin:28px 0 0"><a href="{link}" style="display:inline-block;padding:12px 18px;border-radius:10px;background:#007a9d;color:#fff;text-decoration:none;font-weight:700">查看公开持仓</a></p></div>
-              <div style="padding:18px 30px;background:#f8fafc;color:#64748b;font-size:11px;line-height:1.6">这是一封由 DuskRain 投资账本自动发送的操作通知。请勿通过邮件回复敏感账户资料。</div>
-            </div></div></body></html>""".format(
-                action=html.escape(action), symbol=html.escape(symbol), rows=html_rows,
-                link=html.escape(f"{self.config.base_url}/account/investment/", quote=True),
-            ),
-            subtype="html",
-        )
-        self._deliver(message)
+        messages: list[EmailMessage] = []
+        failed = 0
+        accent = "#007a9d" if action == "买入" else "#c56a20"
+        for recipient in recipients:
+            try:
+                message = EmailMessage()
+                message["Subject"] = subject
+                message["From"] = self.config.smtp_from
+                message["To"] = recipient
+                message.set_content(
+                    f"DuskRain 投资操作通知\n\n{plain_rows}\n\n公开持仓：{self.config.base_url}/account/investment/"
+                )
+                message.add_alternative(
+                    """<!doctype html><html lang="zh-CN"><body style="margin:0;background:#eef3f7;font-family:Arial,'Microsoft YaHei',sans-serif;color:#142238">
+                <div style="padding:40px 16px"><div style="max-width:600px;margin:auto;background:#fff;border:1px solid #cbd5e1;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(20,34,56,.09)">
+                  <div style="padding:22px 30px;background:#142238;color:#fff"><table role="presentation" style="width:100%"><tr><td><img src="https://duskrain.cn/black-hole/assets/logo.webp" alt="DuskRain" width="42" height="42" style="vertical-align:middle;border-radius:10px"><strong style="margin-left:12px;font-size:18px;vertical-align:middle">DuskRain</strong></td><td style="text-align:right;color:#91a6bf;font-size:11px;letter-spacing:.12em">TRADE NOTICE</td></tr></table></div>
+                  <div style="height:4px;background:{accent}"></div>
+                  <div style="padding:34px 30px 30px"><p style="margin:0 0 8px;color:{accent};font-size:11px;letter-spacing:.16em;font-weight:700">INVESTMENT ACTIVITY</p>
+                    <h1 style="margin:0;font-size:30px;line-height:1.25">{action} {symbol}</h1>
+                    <p style="margin:10px 0 24px;color:#42566f;line-height:1.7">操作已成功写入 DuskRain FIFO 投资账本，以下为本次成交摘要。</p>
+                    <div style="padding:18px 20px;margin-bottom:18px;border-radius:13px;background:#f4f8fa;border-left:4px solid {accent}"><span style="display:block;color:#64748b;font-size:11px">成交金额</span><strong style="display:block;margin-top:5px;color:#142238;font-size:25px">{gross}</strong></div>
+                    <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px">{rows}</table>
+                    <p style="margin:28px 0 0"><a href="{link}" style="display:inline-block;padding:13px 19px;border-radius:10px;background:{accent};color:#fff;text-decoration:none;font-weight:700">查看公开持仓</a></p>
+                    <p style="margin:22px 0 0;color:#94a3b8;font-size:10px;word-break:break-all">流水编号：{transaction_id}</p>
+                  </div>
+                  <div style="padding:18px 30px;background:#f8fafc;border-top:1px solid #e2e8f0;color:#64748b;font-size:11px;line-height:1.7">此邮件仅用于记录投资操作，不构成投资建议。收件地址由站点所有者在后台配置。</div>
+                </div></div></body></html>""".format(
+                    accent=accent,
+                    action=html.escape(action),
+                    symbol=html.escape(symbol),
+                    gross=html.escape(f"${gross:,.2f}"),
+                    rows=html_rows,
+                    link=html.escape(f"{self.config.base_url}/account/investment/", quote=True),
+                    transaction_id=html.escape(str(transaction.get("id") or "—")),
+                ),
+                    subtype="html",
+                )
+                messages.append(message)
+            except Exception:
+                failed += 1
+        delivery = self._deliver_batch(messages)
+        return {
+            "delivered": int(delivery["delivered"]),
+            "failed": failed + int(delivery["failed"]),
+        }
+
+    def send_site_message(
+        self,
+        recipients: list[tuple[str, str]],
+        title: str,
+        body: str,
+        link_url: str,
+    ) -> dict[str, int]:
+        if self.config.smtp_mode == "disabled":
+            return {"delivered": 0, "failed": len(recipients)}
+        if self.config.smtp_mode == "log":
+            print(f"site message recipients={len(recipients)} title={title!r}")
+            return {"delivered": len(recipients), "failed": 0}
+        messages: list[EmailMessage] = []
+        failed = 0
+        destination = link_url or f"{self.config.base_url}/account/#messages"
+        if destination.startswith("/"):
+            destination = f"{self.config.base_url}{destination}"
+        safe_body = html.escape(body).replace("\n", "<br>")
+        for recipient, display_name in recipients:
+            try:
+                message = EmailMessage()
+                message["Subject"] = f"DuskRain 站内信｜{title}"
+                message["From"] = self.config.smtp_from
+                message["To"] = recipient
+                message.set_content(
+                    f"{display_name}，你好。\n\n{title}\n\n{body}\n\n查看站内信：{self.config.base_url}/account/#messages"
+                )
+                message.add_alternative(
+                    """<!doctype html><html lang="zh-CN"><body style="margin:0;background:#eef3f7;font-family:Arial,'Microsoft YaHei',sans-serif;color:#142238">
+                <div style="padding:40px 16px"><div style="max-width:600px;margin:auto;background:#fff;border:1px solid #cbd5e1;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(20,34,56,.09)">
+                  <div style="padding:22px 30px;background:#142238;color:#fff"><img src="https://duskrain.cn/black-hole/assets/logo.webp" alt="DuskRain" width="42" height="42" style="vertical-align:middle;border-radius:10px"><strong style="margin-left:12px;font-size:18px;vertical-align:middle">DuskRain</strong></div>
+                  <div style="height:4px;background:#007a9d"></div><div style="padding:34px 30px"><p style="margin:0 0 8px;color:#007a9d;font-size:11px;letter-spacing:.16em;font-weight:700">MEMBER MESSAGE</p>
+                    <h1 style="margin:0 0 18px;font-size:28px;line-height:1.35">{title}</h1><p style="margin:0;color:#42566f;line-height:1.9;font-size:14px">{body}</p>
+                    <p style="margin:28px 0 0"><a href="{destination}" style="display:inline-block;padding:13px 19px;border-radius:10px;background:#007a9d;color:#fff;text-decoration:none;font-weight:700">查看站内信</a></p>
+                  </div><div style="padding:18px 30px;background:#f8fafc;border-top:1px solid #e2e8f0;color:#64748b;font-size:11px;line-height:1.7">你收到此邮件，是因为 DuskRain 站点所有者选择了“同时发送邮件”。</div>
+                </div></div></body></html>""".format(
+                    title=html.escape(title),
+                    body=safe_body,
+                    destination=html.escape(destination, quote=True),
+                ),
+                    subtype="html",
+                )
+                messages.append(message)
+            except Exception:
+                failed += 1
+        delivery = self._deliver_batch(messages)
+        return {
+            "delivered": int(delivery["delivered"]),
+            "failed": failed + int(delivery["failed"]),
+        }
+
+    def _deliver_batch(self, messages: list[EmailMessage]) -> dict[str, int]:
+        if not messages:
+            return {"delivered": 0, "failed": 0}
+        delivered = 0
+        failed = 0
+        context = ssl.create_default_context()
+        try:
+            if self.config.smtp_ssl:
+                client_context = smtplib.SMTP_SSL(
+                    self.config.smtp_host,
+                    self.config.smtp_port,
+                    timeout=15,
+                    context=context,
+                )
+            else:
+                client_context = smtplib.SMTP(
+                    self.config.smtp_host,
+                    self.config.smtp_port,
+                    timeout=15,
+                )
+            with client_context as client:
+                if not self.config.smtp_ssl:
+                    client.ehlo()
+                    client.starttls(context=context)
+                    client.ehlo()
+                client.login(self.config.smtp_username, self.config.smtp_password)
+                for message in messages:
+                    try:
+                        client.send_message(message)
+                        delivered += 1
+                    except Exception:
+                        failed += 1
+        except Exception:
+            failed += len(messages) - delivered - failed
+        return {"delivered": delivered, "failed": failed}
 
     def _deliver(self, message: EmailMessage) -> None:
         context = ssl.create_default_context()
@@ -767,7 +923,7 @@ class MemoryMailer(Mailer):
 
     def send_investment_trade(
         self, recipients: list[str], account_name: str, transaction: dict[str, Any]
-    ) -> None:
+    ) -> dict[str, int]:
         self.messages.append({
             "type": "investment_trade",
             "recipients": ",".join(recipients),
@@ -775,6 +931,21 @@ class MemoryMailer(Mailer):
             "transaction_type": str(transaction["transaction_type"]),
             "symbol": str(transaction["symbol"]),
         })
+        return {"delivered": len(recipients), "failed": 0}
+
+    def send_site_message(
+        self,
+        recipients: list[tuple[str, str]],
+        title: str,
+        body: str,
+        link_url: str,
+    ) -> dict[str, int]:
+        self.messages.append({
+            "type": "site_message",
+            "recipients": ",".join(recipient for recipient, _ in recipients),
+            "title": title,
+        })
+        return {"delivered": len(recipients), "failed": 0}
 
 
 class AuthService:
@@ -1675,7 +1846,7 @@ class AuthService:
     def require_owner(self, raw_token: str | None) -> sqlite3.Row:
         session = self.require_session(raw_token)
         if str(session["role"]) != "owner":
-            raise AuthError(403, "owner_required", "只有站点所有者可以管理赞助榜。")
+            raise AuthError(403, "owner_required", "只有站点所有者可以执行此操作。")
         return session
 
     def destroy_session(self, raw_token: str | None, *, ip: str) -> None:
@@ -2695,10 +2866,32 @@ class AuthService:
         self, raw_token: str | None, payload: dict[str, Any], *, ip: str
     ) -> dict[str, Any]:
         owner = self.require_owner(raw_token)
+        if "send_email" in payload and not isinstance(payload.get("send_email"), bool):
+            raise AuthError(400, "invalid_notification_choice", "邮件发送选项无效。")
+        send_email = payload.get("send_email") is True
         public_id = str(uuid.uuid4())
         now = utc_now()
         with self.database.connect() as connection:
             values = self.normalize_investment_transaction(payload, connection=connection)
+            configured_recipients = [
+                str(item["email"])
+                for item in connection.execute(
+                    "SELECT email FROM investment_notification_recipients ORDER BY created_at, email"
+                ).fetchall()
+            ]
+            raw_selected = payload.get("notification_recipients")
+            if raw_selected is None:
+                recipients = list(configured_recipients)
+            elif not isinstance(raw_selected, list):
+                raise AuthError(400, "invalid_notification_recipients", "请选择有效的通知邮箱。")
+            else:
+                recipients = []
+                for raw_email in raw_selected:
+                    email = self.normalize_email(raw_email)
+                    if email not in configured_recipients:
+                        raise AuthError(400, "unknown_notification_recipient", "所选邮箱不在已保存的通知列表中。")
+                    if email not in recipients:
+                        recipients.append(email)
             connection.execute(
                 "INSERT INTO investment_transactions(public_id, account_id, transaction_type, trade_date, trade_time, symbol, "
                 "quantity, unit_price, amount, fee, tax, fee_mode, note, created_at, updated_at) "
@@ -2725,21 +2918,39 @@ class AuthService:
             rows = self._investment_rows(connection)
             self._calculate_investment_state(accounts, rows)
             row = next(item for item in rows if str(item["public_id"]) == public_id)
-            recipients = [
-                str(item["email"])
-                for item in connection.execute(
-                    "SELECT email FROM investment_notification_recipients ORDER BY created_at, email"
-                ).fetchall()
-            ]
             transaction = self._investment_transaction_payload(row)
         self.audit("investment_transaction_created", ip, user_id=int(owner["id"]), detail=public_id)
-        notification = "skipped"
-        if transaction["transaction_type"] in {"buy", "sell"} and recipients:
+        notification = {"status": "skipped", "recipient_count": 0, "failed_count": 0}
+        should_notify = (
+            send_email
+            and transaction["transaction_type"] in {"buy", "sell"}
+            and bool(recipients)
+        )
+        if should_notify and not self.mailer.available:
+            notification = {
+                "status": "unavailable",
+                "recipient_count": len(recipients),
+                "failed_count": len(recipients),
+            }
+        elif should_notify:
             try:
-                self.mailer.send_investment_trade(recipients, str(row["account_name"]), transaction)
-                notification = "sent"
+                delivery = self.mailer.send_investment_trade(
+                    recipients, str(row["account_name"]), transaction
+                )
+                delivered = int(delivery.get("delivered", 0))
+                failed = int(delivery.get("failed", 0))
+                status = "sent" if failed == 0 else "partial" if delivered else "failed"
+                notification = {
+                    "status": status,
+                    "recipient_count": delivered,
+                    "failed_count": failed,
+                }
             except Exception as error:
-                notification = "failed"
+                notification = {
+                    "status": "failed",
+                    "recipient_count": 0,
+                    "failed_count": len(recipients),
+                }
                 self.audit(
                     "investment_trade_notification_failed",
                     ip,
@@ -2831,6 +3042,441 @@ class AuthService:
             raise AuthError(404, "investment_account_not_found", "没有找到这个账户。")
         self.audit("investment_account_updated", ip, user_id=int(owner["id"]), detail=normalized_id)
         return {"ok": True, "account": {"id": normalized_id, "name": name}}
+
+    def normalize_site_message_text(
+        self,
+        raw_value: Any,
+        *,
+        maximum: int,
+        field: str,
+        required: bool = True,
+        multiline: bool = True,
+    ) -> str:
+        if not isinstance(raw_value, str):
+            if required:
+                raise AuthError(400, f"invalid_{field}", "请输入站内信内容。")
+            return ""
+        value = raw_value.replace("\r\n", "\n").replace("\r", "\n").strip()
+        if required and not value:
+            raise AuthError(400, f"invalid_{field}", "请输入站内信内容。")
+        if len(value) > maximum:
+            raise AuthError(400, f"{field}_too_long", f"内容不能超过 {maximum} 个字符。")
+        allowed_controls = {"\n", "\t"} if multiline else set()
+        if any(
+            unicodedata.category(character).startswith("C") and character not in allowed_controls
+            for character in value
+        ):
+            raise AuthError(400, f"invalid_{field}", "内容包含无效字符。")
+        return value
+
+    def normalize_site_message_link(self, raw_url: Any) -> str:
+        value = self.normalize_site_message_text(
+            raw_url if raw_url is not None else "",
+            maximum=SITE_MESSAGE_LINK_MAX_LENGTH,
+            field="site_message_link",
+            required=False,
+            multiline=False,
+        )
+        if not value:
+            return ""
+        if "\\" in value:
+            raise AuthError(400, "invalid_site_message_link", "链接地址无效。")
+        if value.startswith("/") and not value.startswith("//"):
+            return value
+        try:
+            parsed = urlsplit(value)
+        except ValueError as error:
+            raise AuthError(400, "invalid_site_message_link", "链接地址无效。") from error
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            raise AuthError(400, "invalid_site_message_link", "链接必须是站内路径或完整的 HTTPS 地址。")
+        return parsed.geturl()
+
+    def normalize_site_message_payload(
+        self,
+        payload: dict[str, Any],
+        connection: sqlite3.Connection,
+        *,
+        was_published: bool = False,
+    ) -> dict[str, Any]:
+        title = self.normalize_site_message_text(
+            payload.get("title"),
+            maximum=SITE_MESSAGE_TITLE_MAX_LENGTH,
+            field="site_message_title",
+            multiline=False,
+        )
+        body = self.normalize_site_message_text(
+            payload.get("body"), maximum=SITE_MESSAGE_BODY_MAX_LENGTH, field="site_message_body"
+        )
+        audience = str(payload.get("audience") or "all").strip().lower()
+        if audience not in {"all", "selected"}:
+            raise AuthError(400, "invalid_site_message_audience", "请选择有效的站内信接收范围。")
+        status = str(payload.get("status") or "draft").strip().lower()
+        if status not in {"draft", "published"}:
+            raise AuthError(400, "invalid_site_message_status", "请选择草稿或发布状态。")
+        if was_published and status != "published":
+            raise AuthError(409, "published_message_cannot_be_draft", "已发布的站内信不能恢复为草稿。")
+        send_email = payload.get("send_email_on_publish", False)
+        if not isinstance(send_email, bool):
+            raise AuthError(400, "invalid_site_message_email_choice", "同步邮件选项无效。")
+        raw_user_ids = payload.get("selected_user_ids", [])
+        if not isinstance(raw_user_ids, list):
+            raise AuthError(400, "invalid_site_message_recipients", "请选择有效的站内信收件人。")
+        selected_rows: list[sqlite3.Row] = []
+        seen: set[str] = set()
+        if audience == "selected":
+            if not raw_user_ids:
+                raise AuthError(400, "site_message_recipients_required", "指定用户模式至少需要选择一位收件人。")
+            if len(raw_user_ids) > 500:
+                raise AuthError(400, "too_many_site_message_recipients", "一次最多选择 500 位站内信收件人。")
+            for raw_user_id in raw_user_ids:
+                try:
+                    user_id = str(uuid.UUID(str(raw_user_id)))
+                except (ValueError, AttributeError) as error:
+                    raise AuthError(400, "invalid_site_message_recipient", "站内信收件人无效。") from error
+                if user_id in seen:
+                    continue
+                row = connection.execute(
+                    "SELECT id, public_id, email, display_name FROM users WHERE public_id = ? AND status = 'active'",
+                    (user_id,),
+                ).fetchone()
+                if row is None:
+                    raise AuthError(400, "unknown_site_message_recipient", "所选站内信收件人不存在或不可用。")
+                seen.add(user_id)
+                selected_rows.append(row)
+        return {
+            "title": title,
+            "body": body,
+            "link_url": self.normalize_site_message_link(payload.get("link_url")),
+            "audience": audience,
+            "status": status,
+            "send_email_on_publish": send_email,
+            "selected_rows": selected_rows,
+        }
+
+    @staticmethod
+    def _site_message_payload(
+        row: sqlite3.Row,
+        *,
+        selected_user_ids: list[str] | None = None,
+        is_read: bool | None = None,
+    ) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "id": str(row["public_id"]),
+            "title": str(row["title"]),
+            "body": str(row["body"]),
+            "link_url": str(row["link_url"] or ""),
+            "audience": str(row["audience"]),
+            "status": str(row["status"]),
+            "send_email_on_publish": bool(row["send_email_on_publish"]),
+            "published_at": int(row["published_at"]) if row["published_at"] is not None else None,
+            "email_sent_at": int(row["email_sent_at"]) if row["email_sent_at"] is not None else None,
+            "email_delivery_count": int(row["email_delivery_count"]),
+            "created_at": int(row["created_at"]),
+            "updated_at": int(row["updated_at"]),
+            "author_name": str(row["author_name"]),
+        }
+        if selected_user_ids is not None:
+            payload["selected_user_ids"] = selected_user_ids
+        if is_read is not None:
+            payload["is_read"] = is_read
+        return payload
+
+    @staticmethod
+    def _site_message_recipient_rows(
+        connection: sqlite3.Connection, message_id: int, audience: str
+    ) -> list[sqlite3.Row]:
+        if audience == "all":
+            return connection.execute(
+                "SELECT id, public_id, email, display_name FROM users "
+                "WHERE status = 'active' AND email_verified_at IS NOT NULL ORDER BY id"
+            ).fetchall()
+        return connection.execute(
+            "SELECT users.id, users.public_id, users.email, users.display_name FROM site_message_recipients "
+            "JOIN users ON users.id = site_message_recipients.user_id "
+            "WHERE site_message_recipients.message_id = ? AND users.status = 'active' "
+            "AND users.email_verified_at IS NOT NULL ORDER BY users.id",
+            (message_id,),
+        ).fetchall()
+
+    def _deliver_published_site_message(
+        self,
+        message_id: int,
+        message: dict[str, Any],
+        recipients: list[sqlite3.Row],
+        *,
+        ip: str,
+        owner_id: int,
+    ) -> dict[str, Any]:
+        if not message["send_email_on_publish"]:
+            return {"status": "skipped", "recipient_count": 0, "failed_count": 0}
+        if not recipients or not self.mailer.available:
+            return {
+                "status": "unavailable" if recipients else "skipped",
+                "recipient_count": 0,
+                "failed_count": len(recipients),
+            }
+        if len(recipients) > SITE_MESSAGE_EMAIL_MAX_RECIPIENTS:
+            self.audit(
+                "site_message_email_failed",
+                ip,
+                user_id=owner_id,
+                detail=f"{message['id']}:too_many_recipients:{len(recipients)}",
+            )
+            return {"status": "failed", "recipient_count": 0, "failed_count": len(recipients)}
+        try:
+            delivery = self.mailer.send_site_message(
+                [(str(row["email"]), str(row["display_name"])) for row in recipients],
+                str(message["title"]),
+                str(message["body"]),
+                str(message["link_url"]),
+            )
+        except Exception as error:
+            self.audit(
+                "site_message_email_failed",
+                ip,
+                user_id=owner_id,
+                detail=f"{message['id']}:{type(error).__name__}",
+            )
+            return {"status": "failed", "recipient_count": 0, "failed_count": len(recipients)}
+        delivered = int(delivery.get("delivered", 0))
+        failed = int(delivery.get("failed", 0))
+        try:
+            with self.database.connect() as connection:
+                connection.execute(
+                    "UPDATE site_messages SET email_sent_at = ?, email_delivery_count = ? WHERE id = ?",
+                    (utc_now() if delivered else None, delivered, message_id),
+                )
+        except Exception as error:
+            self.audit(
+                "site_message_email_tracking_failed",
+                ip,
+                user_id=owner_id,
+                detail=f"{message['id']}:{type(error).__name__}",
+            )
+        return {
+            "status": "sent" if failed == 0 else "partial" if delivered else "failed",
+            "recipient_count": delivered,
+            "failed_count": failed,
+        }
+
+    def list_site_messages(self, raw_token: str | None) -> dict[str, Any]:
+        user = self.require_session(raw_token)
+        with self.database.connect() as connection:
+            rows = connection.execute(
+                "SELECT site_messages.*, authors.display_name AS author_name, "
+                "CASE WHEN site_message_reads.message_id IS NULL THEN 0 ELSE 1 END AS is_read "
+                "FROM site_messages JOIN users AS authors ON authors.id = site_messages.author_user_id "
+                "LEFT JOIN site_message_reads ON site_message_reads.message_id = site_messages.id "
+                "AND site_message_reads.user_id = ? WHERE site_messages.status = 'published' "
+                "AND (site_messages.audience = 'all' OR EXISTS (SELECT 1 FROM site_message_recipients "
+                "WHERE site_message_recipients.message_id = site_messages.id "
+                "AND site_message_recipients.user_id = ?)) "
+                "ORDER BY site_messages.published_at DESC, site_messages.id DESC LIMIT 100",
+                (int(user["id"]), int(user["id"])),
+            ).fetchall()
+        messages = []
+        for row in rows:
+            messages.append(
+                {
+                    "id": str(row["public_id"]),
+                    "title": str(row["title"]),
+                    "body": str(row["body"]),
+                    "link_url": str(row["link_url"] or ""),
+                    "published_at": int(row["published_at"]),
+                    "author_name": str(row["author_name"]),
+                    "is_read": bool(row["is_read"]),
+                }
+            )
+        return {
+            "messages": messages,
+            "unread_count": sum(1 for message in messages if not message["is_read"]),
+        }
+
+    def mark_site_message_read(
+        self, raw_token: str | None, public_id: str, *, ip: str
+    ) -> dict[str, Any]:
+        user = self.require_session(raw_token)
+        try:
+            normalized_id = str(uuid.UUID(public_id))
+        except (ValueError, AttributeError) as error:
+            raise AuthError(404, "site_message_not_found", "没有找到这封站内信。") from error
+        with self.database.connect() as connection:
+            row = connection.execute(
+                "SELECT id, audience FROM site_messages WHERE public_id = ? AND status = 'published'",
+                (normalized_id,),
+            ).fetchone()
+            if row is None:
+                raise AuthError(404, "site_message_not_found", "没有找到这封站内信。")
+            eligible = str(row["audience"]) == "all" or connection.execute(
+                "SELECT 1 FROM site_message_recipients WHERE message_id = ? AND user_id = ?",
+                (int(row["id"]), int(user["id"])),
+            ).fetchone() is not None
+            if not eligible:
+                raise AuthError(404, "site_message_not_found", "没有找到这封站内信。")
+            connection.execute(
+                "INSERT INTO site_message_reads(message_id, user_id, read_at) VALUES (?, ?, ?) "
+                "ON CONFLICT(message_id, user_id) DO UPDATE SET read_at = excluded.read_at",
+                (int(row["id"]), int(user["id"]), utc_now()),
+            )
+        self.audit("site_message_read", ip, user_id=int(user["id"]), detail=normalized_id)
+        return {"ok": True, "message_id": normalized_id}
+
+    def list_site_messages_admin(self, raw_token: str | None) -> dict[str, Any]:
+        self.require_owner(raw_token)
+        with self.database.connect() as connection:
+            users = connection.execute(
+                "SELECT public_id, email, display_name, role FROM users WHERE status = 'active' ORDER BY display_name, email"
+            ).fetchall()
+            rows = connection.execute(
+                "SELECT site_messages.*, authors.display_name AS author_name FROM site_messages "
+                "JOIN users AS authors ON authors.id = site_messages.author_user_id "
+                "ORDER BY site_messages.created_at DESC, site_messages.id DESC"
+            ).fetchall()
+            messages = []
+            for row in rows:
+                selected_ids = [
+                    str(item["public_id"])
+                    for item in connection.execute(
+                        "SELECT users.public_id FROM site_message_recipients JOIN users "
+                        "ON users.id = site_message_recipients.user_id WHERE site_message_recipients.message_id = ? "
+                        "ORDER BY users.display_name, users.email",
+                        (int(row["id"]),),
+                    ).fetchall()
+                ]
+                messages.append(self._site_message_payload(row, selected_user_ids=selected_ids))
+        return {
+            "users": [
+                {
+                    "id": str(row["public_id"]),
+                    "email": str(row["email"]),
+                    "display_name": str(row["display_name"]),
+                    "role": str(row["role"]),
+                }
+                for row in users
+            ],
+            "messages": messages,
+            "mail_available": self.mailer.available,
+        }
+
+    def create_site_message(
+        self, raw_token: str | None, payload: dict[str, Any], *, ip: str
+    ) -> dict[str, Any]:
+        owner = self.require_owner(raw_token)
+        now = utc_now()
+        public_id = str(uuid.uuid4())
+        with self.database.connect() as connection:
+            values = self.normalize_site_message_payload(payload, connection)
+            published_at = now if values["status"] == "published" else None
+            cursor = connection.execute(
+                "INSERT INTO site_messages(public_id, author_user_id, title, body, link_url, audience, status, "
+                "send_email_on_publish, published_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    public_id, int(owner["id"]), values["title"], values["body"], values["link_url"],
+                    values["audience"], values["status"], 1 if values["send_email_on_publish"] else 0,
+                    published_at, now, now,
+                ),
+            )
+            message_id = int(cursor.lastrowid)
+            if values["audience"] == "selected":
+                connection.executemany(
+                    "INSERT INTO site_message_recipients(message_id, user_id) VALUES (?, ?)",
+                    [(message_id, int(row["id"])) for row in values["selected_rows"]],
+                )
+            recipient_rows = self._site_message_recipient_rows(connection, message_id, values["audience"])
+            row = connection.execute(
+                "SELECT site_messages.*, users.display_name AS author_name FROM site_messages "
+                "JOIN users ON users.id = site_messages.author_user_id WHERE site_messages.id = ?",
+                (message_id,),
+            ).fetchone()
+            selected_ids = [str(item["public_id"]) for item in values["selected_rows"]]
+            message = self._site_message_payload(row, selected_user_ids=selected_ids)
+        notification = {"status": "skipped", "recipient_count": 0, "failed_count": 0}
+        if values["status"] == "published":
+            notification = self._deliver_published_site_message(
+                message_id,
+                message,
+                recipient_rows,
+                ip=ip,
+                owner_id=int(owner["id"]),
+            )
+        self.audit("site_message_created", ip, user_id=int(owner["id"]), detail=public_id)
+        return {"ok": True, "message": message, "notification": notification}
+
+    def update_site_message(
+        self, raw_token: str | None, public_id: str, payload: dict[str, Any], *, ip: str
+    ) -> dict[str, Any]:
+        owner = self.require_owner(raw_token)
+        try:
+            normalized_id = str(uuid.UUID(public_id))
+        except (ValueError, AttributeError) as error:
+            raise AuthError(404, "site_message_not_found", "没有找到这封站内信。") from error
+        now = utc_now()
+        with self.database.connect() as connection:
+            existing = connection.execute(
+                "SELECT * FROM site_messages WHERE public_id = ?", (normalized_id,)
+            ).fetchone()
+            if existing is None:
+                raise AuthError(404, "site_message_not_found", "没有找到这封站内信。")
+            was_published = str(existing["status"]) == "published"
+            values = self.normalize_site_message_payload(
+                payload, connection, was_published=was_published
+            )
+            publishes_now = not was_published and values["status"] == "published"
+            published_at = int(existing["published_at"]) if existing["published_at"] is not None else (now if publishes_now else None)
+            connection.execute(
+                "UPDATE site_messages SET title = ?, body = ?, link_url = ?, audience = ?, status = ?, "
+                "send_email_on_publish = ?, published_at = ?, updated_at = ? WHERE id = ?",
+                (
+                    values["title"], values["body"], values["link_url"], values["audience"], values["status"],
+                    1 if values["send_email_on_publish"] else 0, published_at, now, int(existing["id"]),
+                ),
+            )
+            connection.execute(
+                "DELETE FROM site_message_recipients WHERE message_id = ?", (int(existing["id"]),)
+            )
+            if values["audience"] == "selected":
+                connection.executemany(
+                    "INSERT INTO site_message_recipients(message_id, user_id) VALUES (?, ?)",
+                    [(int(existing["id"]), int(row["id"])) for row in values["selected_rows"]],
+                )
+            recipient_rows = self._site_message_recipient_rows(
+                connection, int(existing["id"]), values["audience"]
+            )
+            row = connection.execute(
+                "SELECT site_messages.*, users.display_name AS author_name FROM site_messages "
+                "JOIN users ON users.id = site_messages.author_user_id WHERE site_messages.id = ?",
+                (int(existing["id"]),),
+            ).fetchone()
+            selected_ids = [str(item["public_id"]) for item in values["selected_rows"]]
+            message = self._site_message_payload(row, selected_user_ids=selected_ids)
+        notification = {"status": "skipped", "recipient_count": 0, "failed_count": 0}
+        if publishes_now:
+            notification = self._deliver_published_site_message(
+                int(existing["id"]),
+                message,
+                recipient_rows,
+                ip=ip,
+                owner_id=int(owner["id"]),
+            )
+        self.audit("site_message_updated", ip, user_id=int(owner["id"]), detail=normalized_id)
+        return {"ok": True, "message": message, "notification": notification}
+
+    def delete_site_message(
+        self, raw_token: str | None, public_id: str, *, ip: str
+    ) -> dict[str, Any]:
+        owner = self.require_owner(raw_token)
+        try:
+            normalized_id = str(uuid.UUID(public_id))
+        except (ValueError, AttributeError) as error:
+            raise AuthError(404, "site_message_not_found", "没有找到这封站内信。") from error
+        with self.database.connect() as connection:
+            cursor = connection.execute(
+                "DELETE FROM site_messages WHERE public_id = ?", (normalized_id,)
+            )
+            if cursor.rowcount != 1:
+                raise AuthError(404, "site_message_not_found", "没有找到这封站内信。")
+        self.audit("site_message_deleted", ip, user_id=int(owner["id"]), detail=normalized_id)
+        return {"ok": True, "message": "站内信已删除。"}
 
     @staticmethod
     def _backer_payload(row: sqlite3.Row, *, admin: bool = False) -> dict[str, Any]:

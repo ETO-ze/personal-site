@@ -9,6 +9,8 @@
   let transactions = [];
   let feeSchedule = null;
   let tradeNotification = { recipients: [], enabled: false };
+  const deliveryPanel = document.querySelector("[data-trade-delivery]");
+  const sendEmailToggle = form.elements.send_email;
 
   const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
   const typeLabels = {
@@ -67,7 +69,62 @@
     return `${value.hour}:${value.minute}`;
   };
 
-  const updateFields = () => {
+  const isNewTrade = () => !form.elements.id.value && ["buy", "sell"].includes(form.elements.transaction_type.value);
+
+  const selectedNotificationRecipients = () => Array.from(
+    document.querySelectorAll('[data-transaction-recipients] input[type="checkbox"]:checked'),
+    (input) => input.value,
+  );
+
+  const syncDeliveryControls = () => {
+    const enabled = isNewTrade() && sendEmailToggle.checked;
+    document.querySelectorAll('[data-transaction-recipients] input[type="checkbox"]').forEach((input) => {
+      input.disabled = !enabled;
+    });
+    document.querySelector("[data-transaction-recipients]")?.classList.toggle("is-disabled", !enabled);
+  };
+
+  const renderTransactionRecipients = (selectAll = true) => {
+    const list = document.querySelector("[data-transaction-recipients]");
+    const recipients = tradeNotification.recipients || [];
+    if (!recipients.length) {
+      const empty = document.createElement("p");
+      empty.className = "recipient-empty";
+      empty.textContent = "通知通讯录为空。请先在右侧添加邮箱地址。";
+      list.replaceChildren(empty);
+      syncDeliveryControls();
+      return;
+    }
+    const previous = new Set(selectedNotificationRecipients());
+    list.replaceChildren(...recipients.map((email) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = email;
+      input.checked = selectAll || previous.has(email);
+      const mark = document.createElement("span");
+      mark.setAttribute("aria-hidden", "true");
+      const text = document.createElement("b");
+      text.textContent = email;
+      label.append(input, mark, text);
+      return label;
+    }));
+    syncDeliveryControls();
+  };
+
+  const updateDelivery = (resetSelection = false) => {
+    const eligible = isNewTrade();
+    deliveryPanel.hidden = !eligible;
+    if (!eligible) {
+      sendEmailToggle.checked = false;
+    } else if (resetSelection) {
+      sendEmailToggle.checked = true;
+      renderTransactionRecipients(true);
+    }
+    syncDeliveryControls();
+  };
+
+  const updateFields = (resetDelivery = false) => {
     const type = form.elements.transaction_type.value;
     const trade = ["buy", "sell"].includes(type);
     const symbol = ["buy", "sell", "dividend"].includes(type);
@@ -86,6 +143,7 @@
     form.elements.unit_price.required = trade;
     form.elements.amount.required = amount;
     document.querySelector("[data-amount-label]").textContent = type === "dividend" ? "税前股息（USD）" : "金额（USD）";
+    updateDelivery(resetDelivery);
     updatePreview();
   };
 
@@ -289,6 +347,8 @@
     feeSchedule = data.fee_schedule || null;
     tradeNotification = data.trade_notification || { recipients: [], enabled: false };
     document.querySelector('[data-notification-form] textarea[name="recipients"]').value = (tradeNotification.recipients || []).join("\n");
+    document.querySelector("[data-notification-count]").textContent = `${(tradeNotification.recipients || []).length} 个地址`;
+    renderTransactionRecipients(true);
     renderAccounts();
     renderTransactions();
     updatePreview();
@@ -304,16 +364,17 @@
     document.querySelector("[data-editor-title]").textContent = "新增流水";
     document.querySelector("[data-save-button]").textContent = "保存流水";
     setStatus("");
-    updateFields();
+    updateFields(true);
   };
 
   form.addEventListener("input", updatePreview);
   form.elements.amount.addEventListener("input", defaultDividendTax);
   form.elements.transaction_type.addEventListener("change", () => {
     if (!form.elements.id.value) defaultDividendTax();
-    updateFields();
+    updateFields(true);
   });
-  form.elements.fee_mode.addEventListener("change", updateFields);
+  form.elements.fee_mode.addEventListener("change", () => updateFields());
+  sendEmailToggle.addEventListener("change", syncDeliveryControls);
   document.querySelector("[data-reset-form]").addEventListener("click", resetForm);
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -321,6 +382,10 @@
     const values = Object.fromEntries(new FormData(form));
     const id = values.id;
     delete values.id;
+    delete values.send_email;
+    const sendTradeEmail = !id && ["buy", "sell"].includes(values.transaction_type) && sendEmailToggle.checked;
+    values.send_email = sendTradeEmail;
+    values.notification_recipients = sendTradeEmail ? selectedNotificationRecipients() : [];
     const button = document.querySelector("[data-save-button]");
     button.disabled = true;
     setStatus("正在校验 FIFO 持仓并保存…");
@@ -331,11 +396,21 @@
       });
       await loadLedger();
       resetForm();
-      const notificationCopy = !id && ["buy", "sell"].includes(values.transaction_type)
-        ? (result.notification === "sent" ? "买卖通知邮件已发送。" : result.notification === "failed" ? "流水已保存，但通知邮件发送失败，请检查 SMTP 配置。" : "流水已保存；尚未设置通知收件邮箱。")
-        : "";
+      const notification = result.notification || {};
+      const notificationStatus = notification.status || "skipped";
+      const recipientCount = Number(notification.recipient_count || 0);
+      const failedCount = Number(notification.failed_count || 0);
+      let notificationCopy = "";
+      if (!id && ["buy", "sell"].includes(values.transaction_type)) {
+        if (!values.send_email) notificationCopy = "本次未发送邮件。";
+        else if (notificationStatus === "sent") notificationCopy = `通知邮件已发送给 ${recipientCount} 个收件人。`;
+        else if (["partial", "partially_sent"].includes(notificationStatus)) notificationCopy = `邮件已发送 ${recipientCount} 封，${failedCount} 封失败。`;
+        else if (notificationStatus === "failed") notificationCopy = `流水已保存，但 ${failedCount || recipientCount || "所选"} 个收件人的邮件发送失败。`;
+        else if (notificationStatus === "unavailable") notificationCopy = "流水已保存，但邮件服务当前不可用。";
+        else notificationCopy = values.notification_recipients.length ? "流水已保存，邮件通知未执行。" : "流水已保存；本次没有选择收件人。";
+      }
       setStatus(id ? "流水已更新。" : `流水已保存，公开持仓页会读取最新结果。${notificationCopy}`,
-        result.notification === "failed");
+        ["failed", "partial", "partially_sent"].includes(notificationStatus));
     } catch (error) {
       if (error.status === 401) return window.location.assign(`/login/?next=${encodeURIComponent(ADMIN_PATH)}`);
       setStatus(error.message, true);
@@ -357,6 +432,8 @@
       });
       tradeNotification = result.trade_notification;
       notificationForm.elements.recipients.value = (tradeNotification.recipients || []).join("\n");
+      document.querySelector("[data-notification-count]").textContent = `${(tradeNotification.recipients || []).length} 个地址`;
+      renderTransactionRecipients(true);
       status.textContent = tradeNotification.recipients.length
         ? `已保存 ${tradeNotification.recipients.length} 个收件邮箱，后续新增买卖将自动通知。`
         : "已清空收件邮箱，买卖通知已暂停。";

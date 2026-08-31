@@ -9,7 +9,7 @@
     <title>账户中心 · DuskRain</title>
     <meta name="description" content="管理 DuskRain 个人资料、登录方式与设备会话。" />
     <link rel="icon" href="/assets/favicon.ico?v=20260509a" sizes="any" />
-    <link rel="stylesheet" href="/auth/auth.css?v=20260827a" />
+    <link rel="stylesheet" href="/auth/auth.css?v=20260831a" />
   </head>
   <body data-page="account">
     <div class="auth-shell">
@@ -66,6 +66,24 @@
               </div>
             </div>
             <div class="account-forms">
+              <section class="connections inbox-panel" aria-labelledby="inbox-title">
+                <div class="settings-title inbox-heading">
+                  <div><span class="mini-label">Member inbox</span><h3 id="inbox-title">站内信</h3></div>
+                  <span class="unread-badge" data-unread-badge hidden>0 条未读</span>
+                </div>
+                <div class="inbox-layout">
+                  <div class="inbox-list" data-message-list>
+                    <p class="inbox-empty">正在读取站内信……</p>
+                  </div>
+                  <article class="message-detail" data-message-detail aria-live="polite">
+                    <span class="mini-label">Message detail</span>
+                    <h4>选择一条消息</h4>
+                    <p>在左侧选择消息后，这里会显示完整内容。</p>
+                  </article>
+                </div>
+                <p class="connection-note" data-message-status aria-live="polite"></p>
+              </section>
+
               <form class="setting-form" data-profile-form>
                 <label>
                   <span>公开昵称</span>
@@ -113,6 +131,11 @@
                   <span><strong>赞助榜管理</strong><small>新增、编辑、排序与隐藏公开赞助记录</small></span>
                   <b>进入 <span aria-hidden="true">›</span></b>
                 </a>
+                <a class="admin-entry" href="/account/messages/">
+                  <span class="connection-icon">信</span>
+                  <span><strong>站内信发布</strong><small>编写草稿、选择会员并发布站内信或邮件</small></span>
+                  <b>进入 <span aria-hidden="true">›</span></b>
+                </a>
               </section>
             </div>
           </section>
@@ -124,6 +147,6 @@
         <button type="button" data-logout>结束当前会话</button>
       </footer>
     </div>
-    <script src="/auth/session.js?v=20260827a"></script>
+    <script src="/auth/session.js?v=20260831a"></script>
   </body>
 </html>

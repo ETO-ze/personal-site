@@ -6,6 +6,8 @@
   const statusTitle = document.querySelector("[data-status-title]");
   const statusCopy = document.querySelector("[data-status-copy]");
   let csrfToken = "";
+  let memberMessages = [];
+  let activeMessageId = "";
 
   const setStatus = (state, title, copy) => {
     if (statusCard) statusCard.dataset.state = state;
@@ -162,6 +164,114 @@
     renderDevices(data.sessions || []);
   };
 
+  const messageIsRead = (message) => Boolean(message.is_read || message.read_at || message.read === true);
+
+  const formatMessageTime = (value) => {
+    if (!value) return "";
+    const date = typeof value === "number" ? new Date(value * 1000) : new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return new Intl.DateTimeFormat("zh-CN", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(date);
+  };
+
+  const trustedMessageLink = (value) => {
+    if (!value) return null;
+    if (value.startsWith("/") && !value.startsWith("//")) return value;
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" ? url.href : null;
+    } catch (_) { return null; }
+  };
+
+  const updateUnreadBadge = () => {
+    const badge = document.querySelector("[data-unread-badge]");
+    if (!badge) return;
+    const count = memberMessages.filter((message) => !messageIsRead(message)).length;
+    badge.textContent = `${count} 条未读`;
+    badge.hidden = count === 0;
+  };
+
+  const showMessageDetail = (message) => {
+    activeMessageId = String(message.id);
+    const detail = document.querySelector("[data-message-detail]");
+    const label = document.createElement("span");
+    label.className = "mini-label";
+    label.textContent = formatMessageTime(message.published_at || message.created_at) || "Member message";
+    const title = document.createElement("h4");
+    title.textContent = message.title || "无标题";
+    const body = document.createElement("p");
+    body.className = "message-detail-body";
+    body.textContent = message.body || "";
+    const children = [label, title, body];
+    const href = trustedMessageLink(message.link_url);
+    if (href) {
+      const link = document.createElement("a");
+      link.className = "message-detail-link";
+      link.href = href;
+      link.textContent = "查看相关内容 →";
+      if (!href.startsWith("/")) {
+        link.target = "_blank";
+        link.rel = "noreferrer";
+      }
+      children.push(link);
+    }
+    detail.replaceChildren(...children);
+    renderMemberMessageList();
+    if (!messageIsRead(message)) markMessageRead(message);
+  };
+
+  const markMessageRead = async (message) => {
+    try {
+      const result = await api(`/messages/${encodeURIComponent(message.id)}/read`, { method: "PATCH", body: JSON.stringify({}) });
+      message.is_read = true;
+      message.read = true;
+      message.read_at = result.read_at || message.read_at || new Date().toISOString();
+      updateUnreadBadge();
+      renderMemberMessageList();
+    } catch (error) {
+      setFormStatus("[data-message-status]", `已显示消息，但未读状态暂未同步：${error.message}`, true);
+    }
+  };
+
+  function renderMemberMessageList() {
+    const list = document.querySelector("[data-message-list]");
+    if (!list) return;
+    if (!memberMessages.length) {
+      const empty = document.createElement("p");
+      empty.className = "inbox-empty";
+      empty.textContent = "目前没有站内信。";
+      list.replaceChildren(empty);
+      updateUnreadBadge();
+      return;
+    }
+    list.replaceChildren(...memberMessages.map((message) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "inbox-message";
+      button.classList.toggle("is-unread", !messageIsRead(message));
+      button.classList.toggle("is-active", activeMessageId === String(message.id));
+      const top = document.createElement("span");
+      top.className = "inbox-message-top";
+      const title = document.createElement("strong");
+      title.textContent = message.title || "无标题";
+      const time = document.createElement("time");
+      time.textContent = formatMessageTime(message.published_at || message.created_at);
+      top.append(title, time);
+      const excerpt = document.createElement("span");
+      excerpt.className = "inbox-message-excerpt";
+      excerpt.textContent = message.body || "";
+      button.append(top, excerpt);
+      button.addEventListener("click", () => showMessageDetail(message));
+      return button;
+    }));
+    updateUnreadBadge();
+  }
+
+  const loadMemberMessages = async () => {
+    const data = await api("/messages");
+    memberMessages = data.messages || [];
+    renderMemberMessageList();
+  };
+
   const setFormStatus = (selector, message, error = false) => {
     const target = document.querySelector(selector);
     if (!target) return;
@@ -259,6 +369,13 @@
         const list = document.querySelector("[data-device-list]");
         if (list) list.textContent = "设备记录暂时无法加载，请稍后重试。";
         setFormStatus("[data-session-action-status]", error.message, true);
+      }
+      try {
+        await loadMemberMessages();
+      } catch (error) {
+        const list = document.querySelector("[data-message-list]");
+        if (list) list.textContent = "站内信暂时无法加载，请稍后重试。";
+        setFormStatus("[data-message-status]", error.message, true);
       }
       const expiry = new Date(session.session.expires_at * 1000);
       setStatus(

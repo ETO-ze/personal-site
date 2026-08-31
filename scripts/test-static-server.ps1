@@ -50,9 +50,18 @@ try {
         "http://127.0.0.1:8879/styles.css",
         "http://127.0.0.1:8879/personal/personal.css",
         "http://127.0.0.1:8879/personal/personal.js",
+        "http://127.0.0.1:8879/account/",
+        "http://127.0.0.1:8879/auth/auth.css",
+        "http://127.0.0.1:8879/auth/session.js",
+        "http://127.0.0.1:8879/account/messages/",
+        "http://127.0.0.1:8879/account/messages/messages.css",
+        "http://127.0.0.1:8879/account/messages/messages.js",
         "http://127.0.0.1:8879/account/investment/",
         "http://127.0.0.1:8879/account/investment/investment.css",
         "http://127.0.0.1:8879/account/investment/investment.js",
+        "http://127.0.0.1:8879/account/investment-d889d1f5240580696d85/",
+        "http://127.0.0.1:8879/account/investment-d889d1f5240580696d85/admin.css",
+        "http://127.0.0.1:8879/account/investment-d889d1f5240580696d85/admin.js",
         "http://127.0.0.1:8879/personal/assets/duskrain-planet-horizon-mobile.avif"
     )
     foreach ($url in $checks) {
