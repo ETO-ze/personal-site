@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <title>Sign in · DuskRain</title>
+    <meta name="description" content="登录 DuskRain，参与留言、回复与讨论。" />
+    <link rel="icon" href="/assets/favicon.ico?v=20260509a" sizes="any" />
+    <link rel="stylesheet" href="/login/login.css?v=20260825e" />
+  </head>
+  <body>
+    <div class="background" aria-hidden="true">
+      <iframe class="black-hole" src="/black-hole/black-hole/index.html" title="" tabindex="-1"></iframe>
+    </div>
+    <div class="background-shade" aria-hidden="true"></div>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="logo" href="/black-hole/" aria-label="返回黑洞首页">
+          <img src="/black-hole/assets/logo.webp" alt="" width="46" height="46" />
+        </a>
+        <nav class="nav-pill" aria-label="主要导航">
+          <a href="/black-hole/">Home</a>
+          <a href="/black-hole/#latest">Latest</a>
+          <a href="/black-hole/#projects">Projects</a>
+          <a class="active" href="/login/" aria-current="page">Sign in</a>
+        </nav>
+        <a class="back-pill" href="/black-hole/">Back</a>
+      </header>
+
+      <main class="login-layout">
+        <section class="intro" aria-labelledby="intro-title">
+          <div class="intro-badge"><span class="pulse"></span>DuskRain Community</div>
+          <h1 id="intro-title"><span>Ideas deserve</span><span>a place to land.</span></h1>
+          <p>登录后参与留言、回复讨论，并在之后管理自己的公开资料。浏览网站始终不需要账户。</p>
+          <div class="intro-meta" aria-label="账户能力">
+            <span><strong>01</strong> 留言</span>
+            <span><strong>02</strong> 回复</span>
+            <span><strong>03</strong> 个人资料</span>
+          </div>
+        </section>
+
+        <section class="login-card" aria-label="DuskRain 账户">
+          <div class="tab-list" role="tablist" aria-label="账户操作">
+            <button class="tab active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel" data-tab="login">登录</button>
+            <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel" data-tab="register">创建账户</button>
+          </div>
+
+          <div class="panel" id="login-panel" role="tabpanel" aria-labelledby="login-tab" data-panel="login">
+            <div class="card-heading">
+              <span class="card-kicker">Welcome back</span>
+              <h2 id="card-title">继续参与讨论。</h2>
+              <p>使用邮箱与密码继续。</p>
+            </div>
+
+            <div class="social-grid" data-oauth-grid hidden>
+              <a class="social-button google-button" data-oauth-provider="google" href="/api/auth/oauth/google/start" aria-label="Continue with Google" hidden>
+                <span class="provider-mark google" aria-hidden="true"><img src="/login/assets/google-g.png" alt="" /></span>
+                <span>Continue with Google</span>
+              </a>
+              <a class="social-button" data-oauth-provider="github" href="/api/auth/oauth/github/start" hidden>
+                <span class="provider-mark github" aria-hidden="true">GH</span>
+                <span>Continue with GitHub</span>
+              </a>
+            </div>
+            <p class="oauth-note" data-oauth-note hidden>Google 登录仅用于身份验证，只申请 openid / email / profile；不读取 Gmail 或 Drive。<a href="/privacy/">查看隐私政策</a></p>
+            <div class="divider" data-oauth-divider hidden><span>或使用邮箱</span></div>
+
+            <form class="auth-form" data-auth-form="login" novalidate>
+              <label class="field">
+                <span>邮箱</span>
+                <input name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+              </label>
+              <label class="field">
+                <span>密码</span>
+                <span class="password-control">
+                  <input name="password" type="password" autocomplete="current-password" placeholder="输入密码" minlength="15" maxlength="128" required />
+                  <button type="button" data-password-toggle aria-label="显示密码">显示</button>
+                </span>
+              </label>
+              <div class="form-options">
+                <label class="check"><input name="remember" type="checkbox" checked /><span>保持登录（90 天）</span></label>
+                <button class="text-button" type="button" data-forgot-password>忘记密码？</button>
+              </div>
+              <button class="submit-button" type="submit">登录 <span aria-hidden="true">↗</span></button>
+              <p class="form-status" data-form-status="login" aria-live="polite"></p>
+              <button class="resend-button" type="button" data-resend-verification hidden>重新发送验证邮件</button>
+            </form>
+
+            <p class="switch-copy">还没有账户？<button type="button" data-switch-tab="register">创建账户</button></p>
+          </div>
+
+          <div class="panel" id="register-panel" role="tabpanel" aria-labelledby="register-tab" data-panel="register" hidden>
+            <div class="card-heading">
+              <span class="card-kicker">Join the conversation</span>
+              <h2>创建留言账户。</h2>
+              <p>只需要昵称、邮箱和密码。</p>
+            </div>
+
+            <form class="auth-form register-form" data-auth-form="register" novalidate>
+              <label class="field">
+                <span>公开昵称</span>
+                <input name="display_name" type="text" autocomplete="nickname" placeholder="你希望显示的名字" minlength="2" maxlength="32" required />
+              </label>
+              <label class="field">
+                <span>邮箱</span>
+                <input name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+              </label>
+              <label class="field">
+                <span>密码</span>
+                <span class="password-control">
+                  <input name="password" type="password" autocomplete="new-password" placeholder="至少 15 个字符，建议使用密码短语" minlength="15" maxlength="128" required />
+                  <button type="button" data-password-toggle aria-label="显示密码">显示</button>
+                </span>
+              </label>
+              <label class="check agreement"><input name="agreement" type="checkbox" required /><span>我已阅读并同意<a href="/terms/" target="_blank" rel="noopener">服务条款</a>与<a href="/privacy/" target="_blank" rel="noopener">隐私政策</a></span></label>
+              <button class="submit-button" type="submit">创建账户 <span aria-hidden="true">↗</span></button>
+              <p class="form-status" data-form-status="register" aria-live="polite"></p>
+            </form>
+
+            <p class="switch-copy">已有账户？<button type="button" data-switch-tab="login">返回登录</button></p>
+          </div>
+
+          <div class="panel" id="forgot-panel" role="tabpanel" data-panel="forgot" hidden>
+            <div class="card-heading">
+              <span class="card-kicker">Account recovery</span>
+              <h2>找回账户密码。</h2>
+              <p>输入注册邮箱，我们会发送一条一小时内有效的重置链接。</p>
+            </div>
+            <form class="auth-form" data-auth-form="forgot" novalidate>
+              <label class="field">
+                <span>邮箱</span>
+                <input name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+              </label>
+              <button class="submit-button" type="submit">发送重置邮件 <span aria-hidden="true">↗</span></button>
+              <p class="form-status" data-form-status="forgot" aria-live="polite"></p>
+            </form>
+            <p class="switch-copy"><button type="button" data-switch-tab="login">返回登录</button></p>
+          </div>
+
+          <div class="panel" id="reset-panel" role="tabpanel" data-panel="reset" hidden>
+            <div class="card-heading">
+              <span class="card-kicker">Set a new password</span>
+              <h2>设置新的密码。</h2>
+              <p>新密码至少 15 个字符；不强制大小写或特殊符号。</p>
+            </div>
+            <form class="auth-form" data-auth-form="reset" novalidate>
+              <input name="username" type="email" autocomplete="username" hidden />
+              <label class="field">
+                <span>新密码</span>
+                <span class="password-control">
+                  <input name="password" type="password" autocomplete="new-password" placeholder="输入新的密码短语" minlength="15" maxlength="128" required />
+                  <button type="button" data-password-toggle aria-label="显示密码">显示</button>
+                </span>
+              </label>
+              <label class="field">
+                <span>再次输入</span>
+                <input name="confirmation" type="password" autocomplete="new-password" placeholder="再次输入新密码" minlength="15" maxlength="128" required />
+              </label>
+              <button class="submit-button" type="submit">更新密码 <span aria-hidden="true">↗</span></button>
+              <p class="form-status" data-form-status="reset" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <p class="preview-note" data-service-note><span></span>正在连接账户服务</p>
+          <nav class="legal-links" aria-label="账户与法律信息">
+            <a href="/community/">账户服务说明</a>
+            <a href="/privacy/">隐私政策</a>
+            <a href="/terms/">服务条款</a>
+          </nav>
+        </section>
+      </main>
+    </div>
+
+    <script src="/login/login.js?v=20260826a"></script>
+  </body>
+</html>

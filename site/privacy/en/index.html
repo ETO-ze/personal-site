@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05080b">
+  <meta name="description" content="DuskRain Community Privacy Policy for accounts, Google/GitHub sign-in, comments, and data requests.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <link rel="canonical" href="https://duskrain.cn/privacy/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://duskrain.cn/privacy/">
+  <link rel="icon" href="/assets/favicon.ico?v=20260509a" sizes="any">
+  <link rel="stylesheet" href="/legal/legal.css?v=20260825b">
+  <title>Privacy Policy · DuskRain Community</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="topbar" aria-label="Primary navigation">
+    <a class="brand" href="/community/"><img src="/black-hole/assets/logo.webp" alt=""><span>DuskRain Community</span></a>
+    <div class="toplinks"><a href="/community/">Overview</a><a aria-current="page" href="/privacy/en/">Privacy</a><a href="/terms/en/">Terms</a></div>
+  </nav>
+  <header class="hero">
+    <p class="eyebrow">DuskRain Community</p>
+    <h1>Privacy Policy</h1>
+    <p class="lead">This Privacy Policy explains how DuskRain Community collects, uses, stores, shares, and deletes data related to accounts and community features.</p>
+    <div class="meta"><span>Effective: August 25, 2026</span><span>Operator: DuskRain</span><span>Contact: prdusk.com@gmail.com</span></div>
+    <div class="language-switch"><a href="/privacy/" hreflang="zh-CN">简体中文</a><span aria-current="true">English</span></div>
+  </header>
+  <main class="legal-main" id="main">
+    <section class="policy-card notice">
+      <h2>Summary</h2>
+      <ul>
+        <li>Public pages can be browsed without an account.</li>
+        <li>Email accounts store an Argon2id password hash, never a plaintext password.</li>
+        <li>Google sign-in requests only <code>openid</code>, <code>email</code>, and <code>profile</code>. We persist Google <code>sub</code>, a verified email, and a display name, but no Google access or refresh token.</li>
+        <li>We do not read Gmail, Drive, Contacts, or Calendar content, use account data for advertising, or sell personal data.</li>
+        <li>To request access, correction, export, or deletion, email <a href="mailto:prdusk.com@gmail.com?subject=DuskRain%20Data%20Request">prdusk.com@gmail.com</a> from your registered address.</li>
+      </ul>
+    </section>
+
+    <section class="policy-card">
+      <h2>1. Data we process</h2>
+      <h3>Email and password accounts</h3>
+      <p>When you register by email, we process your email address, public display name, an Argon2id hash of your password, and temporary state or token information needed for email verification, password reset, and sign-in. DuskRain Community does not store plaintext passwords.</p>
+      <h3>Public content and profiles</h3>
+      <p>When you use community features, we process comments and replies you post, your public display name, and profile information you choose to display. This information may be visible to anyone who can access the relevant page. Do not submit information you do not want to make public.</p>
+      <h3>Google sign-in</h3>
+      <p>A Google OpenID Connect response may contain <code>sub</code>, <code>email</code>, <code>email_verified</code>, <code>name</code>, and standard profile claims such as a picture URL, name components, or locale. DuskRain uses and persists only the stable <code>sub</code>, verified email, and display name. Other unneeded claims are ignored and are not stored as DuskRain profile data.</p>
+      <h3>GitHub sign-in</h3>
+      <p>GitHub sign-in reads only the numeric user ID, username or name, and a verified email needed for identity verification. The access token is used only during that sign-in, is not written to the database, and is not used to read repository content.</p>
+      <h3>Sessions and security information</h3>
+      <p>The service handles the IP address and client information needed for network communication, rate limiting, security, and troubleshooting. Session IP and User-Agent values are stored as keyed hashes; necessary authentication and security events are recorded in an audit log. Sessions and one-time verification or reset tokens are stored only as irreversible hashes.</p>
+    </section>
+
+    <section class="policy-card notice">
+      <h2>2. Google user data</h2>
+      <h3>Access</h3>
+      <p>DuskRain Community requests only <code>openid</code>, <code>email</code>, and <code>profile</code> to verify identity, obtain a verified email address, and set a display name. It does not request or read Gmail, Google Drive, Contacts, Calendar, or other private Google content.</p>
+      <h3>Use</h3>
+      <p>Google-derived data is used only to identify the sign-in subject, create or identify a DuskRain account, confirm email verification, set a display name, establish DuskRain's own session, and prevent impersonation or abuse. It is not used for advertising, credit decisions, data sales, data brokerage, or unrelated profiling.</p>
+      <h3>Storage</h3>
+      <p>The application database persists Google <code>sub</code>, verified email, and display name. A Google access token is used transiently during the current OAuth flow; access and refresh tokens are not written to the application database or used for ongoing Google API access. A DuskRain session does not grant access to Gmail, Drive, Contacts, or Calendar.</p>
+      <h3>Sharing</h3>
+      <p>Google user data is not sold or provided to advertising platforms or data brokers. The servers, networks, and infrastructure hosting duskrain.cn may process account data only as necessary to provide the service. Limited disclosure may occur where clearly required by applicable law or genuinely necessary to handle a security incident.</p>
+      <h3>Deletion</h3>
+      <p>After a deletion request sent from the registered address is verified, it covers the Google <code>sub</code>, verified email, and display name stored by DuskRain. Revoking Google authorization does not automatically delete an existing DuskRain account; use the contact process in this policy to request account deletion.</p>
+      <p>DuskRain Community's use and transfer of information received from Google APIs will comply with the applicable requirements of the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including Limited Use requirements.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>3. Why we use this data</h2>
+      <ul>
+        <li>to create, verify, and maintain accounts and sessions;</li>
+        <li>to display public names, profiles, comments, and replies;</li>
+        <li>to send email verification and password reset messages;</li>
+        <li>to prevent bulk registration, brute-force attempts, spam, impersonation, and other abuse;</li>
+        <li>to handle support and access, correction, export, or deletion requests; and</li>
+        <li>to troubleshoot failures, handle security incidents, and comply with genuinely applicable legal requirements.</li>
+      </ul>
+      <p>DuskRain Community does not sell or rent personal data, use account data for targeted advertising, or provide Google or GitHub identity data to data brokers.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>4. Third parties and email delivery</h2>
+      <ul>
+        <li><strong>Google:</strong> Google OAuth authentication and Gmail SMTP system-mail delivery;</li>
+        <li><strong>GitHub:</strong> GitHub OAuth authentication;</li>
+        <li><strong>Infrastructure:</strong> servers, networking, and related services required to host duskrain.cn; and</li>
+        <li><strong>Legal and security situations:</strong> limited processing clearly required by applicable law or genuinely necessary to protect users or the service.</li>
+      </ul>
+      <p>Google OAuth is used for account sign-in. Gmail SMTP is a separate outbound channel used by DuskRain only for verification and password reset messages. SMTP does not read a user's Gmail account and no Gmail API scope is requested. The recipient address and system-message content pass through the mail service to complete delivery.</p>
+      <p>Google, GitHub, and infrastructure providers operate under their own terms and privacy policies. DuskRain Community is independent of Google and GitHub and is not sponsored or endorsed by them.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>5. Cookies, sessions, and one-time links</h2>
+      <p>Only first-party cookies required for sign-in, CSRF protection, and security are used; no cross-site advertising tracking is performed. Session and CSRF cookies use Secure, HttpOnly, and SameSite restrictions.</p>
+      <ul>
+        <li>ordinary login session: up to about 12 hours;</li>
+        <li>“keep me signed in”: up to about 30 days;</li>
+        <li>email verification link: about 24 hours;</li>
+        <li>password reset link: about 1 hour; and</li>
+        <li>temporary OAuth state: about 10 minutes.</li>
+      </ul>
+      <p>These periods describe validity, not a universal deletion schedule for every related security record. Sessions may end earlier after sign-out, a password change, revocation, or detected risk.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>6. Retention and deletion</h2>
+      <p>While an account exists, we retain the email, public name, password hash, and third-party identifiers needed to maintain it. A new Argon2id hash replaces the previous password hash after a password change; sessions and one-time flows expire as described above.</p>
+      <p>Deletion requests are handled within a reasonable practical period. Limited information may continue to be processed only where genuinely necessary for a security incident, dispute, or applicable legal obligation. We do not promise a fixed universal deadline that does not match the real system.</p>
+      <p>If your request also concerns public comments or replies, identify the content or page. Deleting account identity data cannot remove copies already copied, republished, cached, or indexed by third parties.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>7. Your choices and requests</h2>
+      <p>The account center supports changing a public display name, changing a password, and signing out other devices. You may also revoke third-party authorization in your Google or GitHub account settings.</p>
+      <p>For access, correction, export, or deletion, email <a href="mailto:prdusk.com@gmail.com?subject=DuskRain%20Data%20Request">prdusk.com@gmail.com</a> from your registered address with the subject “DuskRain Data Request.” To prevent impersonation, we may ask you to confirm control of the registered address or account and will request only what is needed for verification.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>8. Security</h2>
+      <p>We use HTTPS, Argon2id password hashing, minimal OAuth scopes, time-limited sessions and verification flows, secure cookies, rate limiting, keyed hashes, and necessary auditing. These measures reduce risk but cannot guarantee absolute security. Contact us if you believe an account has been misused or you discover an account-related security issue.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>9. Changes and contact</h2>
+      <p>If account features, third-party sign-in, data fields, cookies, mail delivery, or other data practices materially change, we will update this policy and its effective date. New Google data types or scopes will be disclosed and authorized before use; existing authorization will not be treated as permission for unrelated Google content.</p>
+      <p>Privacy, account data, access, correction, export, deletion, or security requests: <a href="mailto:prdusk.com@gmail.com">prdusk.com@gmail.com</a>.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© 2026 DuskRain · Updated 2026-08-25</span><div class="footer-links"><a href="/community/">Community</a><a href="/privacy/">中文</a><a href="/privacy/en/">Privacy</a><a href="/terms/en/">Terms</a><a href="mailto:prdusk.com@gmail.com">Contact</a></div></footer>
+</body>
+</html>

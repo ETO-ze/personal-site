@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DuskRain 个人官网</title>
+  <meta name="description" content="DuskRain 个人主页，收录公开项目、研究笔记、工具作品和联系方式。">
+  <link rel="canonical" href="https://duskrain.cn/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="DuskRain 个人官网">
+  <meta property="og:description" content="DuskRain 个人主页，收录公开项目、研究笔记、工具作品和联系方式。">
+  <meta property="og:url" content="https://duskrain.cn/">
+  <link rel="icon" href="/assets/favicon.ico?v=20260509a" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png?v=20260509a">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20260509a">
+  <link rel="preload" as="image" href="/personal/assets/duskrain-planet-horizon-4k.avif?v=20260714a" type="image/avif" media="(min-width: 681px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/personal/assets/duskrain-planet-horizon-mobile.avif?v=20260714a" type="image/avif" media="(max-width: 680px)" fetchpriority="high">
+  <link rel="stylesheet" href="/personal/personal.css?v=20260825b">
+</head>
+<body class="planet-only">
+  <div class="cursor-glow"></div>
+
+  <div class="site">
+    <nav class="nav liquid-glass">
+      <a class="brand" href="/">
+        <img src="/assets/site-icon.png?v=20260509a" alt="DuskRain">
+        <span>DuskRain</span>
+      </a>
+      <div class="nav-links liquid-glass">
+        <a href="#functions">Index</a>
+        <a href="#work">Work</a>
+        <a href="#capabilities">Practice</a>
+        <a href="#contact">Contact</a>
+        <a href="#guestbook">Guestbook</a>
+      </div>
+      <a class="nav-cta nav-auth" href="/login/?next=/" data-auth-link>
+        <span class="nav-avatar" data-auth-avatar hidden>
+          <img data-auth-avatar-image alt="" referrerpolicy="no-referrer" hidden>
+          <span data-auth-avatar-initial aria-hidden="true"></span>
+        </span>
+        <span data-auth-label>Login</span>
+      </a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="badge liquid-glass reveal"><strong data-motion="hero-kicker">DuskRain</strong><span>Projects, research and notes.</span></div>
+        <h1 class="hero-wordmark reveal" data-motion="hero-title" aria-label="DuskRain"><span class="wordmark-dusk">Dusk</span><span class="wordmark-rain">Rain</span></h1>
+        <p class="hero-lede reveal" data-motion="hero-copy">
+          这里收录我持续维护的<span class="no-break">项目</span>、<span class="no-break">研究笔记</span>与公开作品。
+        </p>
+        <div class="hero-actions reveal" data-motion="hero-actions">
+          <a class="button primary liquid-glass-strong" href="#work">浏览项目 <span class="button-icon" aria-hidden="true">→</span></a>
+          <a class="button solid" href="#capabilities">我在做什么</a>
+          <a class="button text" href="/personal/">系统入口</a>
+        </div>
+
+      </div>
+    </header>
+
+    <section class="function-hub liquid-glass" id="functions" data-motion-section="index" aria-label="功能入口分类">
+      <div class="function-hub-head reveal" data-motion="section-intro">
+        <div>
+          <span class="section-kicker liquid-glass">Index</span>
+          <h2>从这里，看看<span class="no-break">我在做什么。</span></h2>
+        </div>
+        <p>内容按作品、工具、研究和记录整理。每个链接都指向可以直接访问的页面或项目。</p>
+      </div>
+
+      <div class="function-groups">
+        <article class="function-group reveal" data-motion="index-item">
+          <h3>作品与主页</h3>
+          <p>个人介绍、公开代码和博客都放在这里，方便快速了解我正在做什么。</p>
+          <div class="function-buttons">
+            <a class="button text" href="/personal/">系统入口</a>
+            <a class="button text" href="#work">公开项目</a>
+            <a class="button text" href="https://github.com/ETO-ze" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="button text" href="https://blog.duskrain.cn/" target="_blank" rel="noopener noreferrer">博客</a>
+          </div>
+        </article>
+
+        <article class="function-group reveal" data-motion="index-item">
+          <h3>工具与自动化</h3>
+          <p>我写过的脚本、桌面工具和自动化流程，主要解决重复而具体的问题。</p>
+          <div class="function-buttons">
+            <a class="button text" href="#capabilities">实践方法</a>
+            <a class="button text" href="https://github.com/ETO-ze/wechat-reply-helper" target="_blank" rel="noopener noreferrer">微信助手</a>
+            <a class="button text" href="https://github.com/ETO-ze" target="_blank" rel="noopener noreferrer">工具仓库</a>
+          </div>
+        </article>
+
+        <article class="function-group reveal" data-motion="index-item">
+          <h3>市场与研究</h3>
+          <p>盘前观察、公司研究和数据看板，用于整理信息并支持独立判断。</p>
+          <div class="function-buttons">
+            <a class="button text" href="/stock-analysis/">美股看盘</a>
+            <a class="button text" href="/dashboard/">Dashboard</a>
+            <a class="button text" href="https://www.duskrain.cn/" target="_blank" rel="noopener noreferrer">交易页面</a>
+          </div>
+        </article>
+
+        <article class="function-group reveal" data-motion="index-item">
+          <h3>记录与生活</h3>
+          <p>地图、日常笔记，以及之后会慢慢补上的长期记录。</p>
+          <div class="function-buttons">
+            <a class="button text" href="/food-map/">美食地图</a>
+            <a class="button text" href="#contact">联系我</a>
+            <a class="button text" href="#stack">技术方向</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="start-panel">
+      <div class="start-content reveal" data-motion-section="about" data-motion="section-intro">
+        <span class="section-kicker liquid-glass">About</span>
+        <h2 class="section-heading">这是我的长期主页。</h2>
+        <p class="section-lede">
+          我会把做过的工具、正在研究的问题和必要的记录陆续整理到这里。内容不求多，但希望每一项都能说明我在做什么。
+        </p>
+        <div class="hero-actions">
+          <a class="button primary liquid-glass-strong" href="#work">查看公开项目 <span class="button-icon" aria-hidden="true">→</span></a>
+          <a class="button solid" href="https://blog.duskrain.cn/" target="_blank" rel="noopener noreferrer">阅读博客</a>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="section compact" id="work" data-motion-section="selected-work">
+        <span class="section-kicker liquid-glass reveal" data-motion="section-label">Selected Work</span>
+        <h2 class="section-heading reveal" data-motion="section-heading">一些正在<span class="no-break">维护的项目。</span></h2>
+        <p class="section-lede reveal" data-motion="section-copy">
+          目前公开展示个人博客、美股看盘、授权数字分身和游戏 Demo。其他工具会在达到可用状态后，再陆续放到这里。
+        </p>
+
+        <div class="chess">
+          <article class="chess-row reveal" data-motion="work-item">
+            <div class="chess-copy liquid-glass">
+              <h3>个人博客</h3>
+              <p>
+                记录技术实现、设计取舍和自动化实践，也会整理阶段性的复盘与阅读笔记。
+              </p>
+              <a class="button primary liquid-glass-strong" href="https://blog.duskrain.cn/" target="_blank" rel="noopener noreferrer">进入博客 <span class="button-icon" aria-hidden="true">→</span></a>
+            </div>
+            <a class="visual-frame liquid-glass" href="https://blog.duskrain.cn/" target="_blank" rel="noopener noreferrer" aria-label="打开个人博客">
+              <picture>
+                <source srcset="/personal/assets/project-food-mobile.avif?v=20260714a" type="image/avif">
+                <img src="/personal/assets/project-food-mobile.webp?v=20260714a" alt="个人博客占位预览" width="800" height="601" loading="lazy" decoding="async">
+              </picture>
+            </a>
+          </article>
+
+          <article class="chess-row reverse reveal" data-motion="work-item">
+            <a class="visual-frame liquid-glass" href="/stock-analysis/" aria-label="打开美股看盘">
+              <picture>
+                <source srcset="/personal/assets/project-market-mobile.avif?v=20260714a" type="image/avif">
+                <img src="/personal/assets/project-market-mobile.webp?v=20260714a" alt="数据工作台预览" width="800" height="570" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="chess-copy liquid-glass">
+              <h3>美股看盘工作台</h3>
+              <p>
+                整理盘前信息、公司事件与市场状态，为开仓前的研究提供可以回看的依据。
+              </p>
+              <a class="button primary liquid-glass-strong" href="/stock-analysis/">查看工作台 <span class="button-icon" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="chess-row reveal" data-motion="work-item">
+            <div class="chess-copy liquid-glass">
+              <h3>Authorized Digital Twin</h3>
+              <p>
+                以明确授权、AI 身份披露、最小权限和全流程审计为前提的数字分身工程。公开页展示工程边界与当前进展，私人能力仍保持隔离。
+              </p>
+              <a class="button primary liquid-glass-strong" href="/digital-twin/">查看项目 <span class="button-icon" aria-hidden="true">→</span></a>
+            </div>
+            <a class="visual-frame liquid-glass" href="/digital-twin/" aria-label="打开授权数字分身项目">
+              <img src="/personal/assets/project-digital-twin.png?v=20260731a" alt="授权数字分身项目公开页预览" width="1280" height="720" loading="lazy" decoding="async">
+            </a>
+          </article>
+
+          <article class="chess-row reverse reveal" data-motion="work-item">
+            <a class="visual-frame game-frame liquid-glass" href="https://github.com/ETO-ze/yinyu-fenghuan-damaoxian" target="_blank" rel="noopener noreferrer" aria-label="打开银羽风环大冒险 GitHub 仓库">
+              <img src="/personal/assets/project-silverwing-level.png?v=20260731a" alt="银羽风环大冒险游戏关卡预览" width="480" height="854" loading="lazy" decoding="async">
+            </a>
+            <div class="chess-copy liquid-glass">
+              <h3>银羽风环大冒险</h3>
+              <p>
+                基于 Godot 4 和 GDScript 制作的 2D 横版平台游戏 Demo。当前 Beta 0.3 正在完善双关卡流程、可编辑关卡、收集状态、云平台反馈和结算体验。
+              </p>
+              <a class="button primary liquid-glass-strong" href="https://github.com/ETO-ze/yinyu-fenghuan-damaoxian" target="_blank" rel="noopener noreferrer">查看 GitHub 项目 <span class="button-icon" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="capabilities" data-motion-section="practice">
+        <span class="section-kicker liquid-glass reveal" data-motion="section-label">Practice</span>
+        <h2 class="section-heading reveal" data-motion="section-heading">我通常怎样把想法做成可用的东西。</h2>
+        <div class="feature-grid">
+          <article class="feature-card liquid-glass reveal" data-motion="practice-item">
+            <span class="feature-icon cyan">01</span>
+            <h3>工具开发</h3>
+            <p>从明确的问题开始，把 API、脚本和桌面自动化组合成可以重复使用的工具。</p>
+          </article>
+          <article class="feature-card liquid-glass reveal" data-motion="practice-item">
+            <span class="feature-icon gold">02</span>
+            <h3>研究与验证</h3>
+            <p>整理数据、记录假设、回看结果，让每一次判断都能找到依据。</p>
+          </article>
+          <article class="feature-card liquid-glass reveal" data-motion="practice-item">
+            <span class="feature-icon rose">03</span>
+            <h3>界面与体验</h3>
+            <p>把复杂信息整理成清楚的页面，让状态和下一步一眼可见。</p>
+          </article>
+          <article class="feature-card liquid-glass reveal" data-motion="practice-item">
+            <span class="feature-icon green">04</span>
+            <h3>部署与边界</h3>
+            <p>公开内容、只读数据和敏感操作分开部署，让访问路径简单且可控。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats-section" id="stack" data-motion-section="stack">
+        <div class="stat-panel liquid-glass reveal" data-motion="stack-item">
+          <div class="stat">
+            <span class="stat-value">Tools</span>
+            <span class="stat-label">Automation / Utilities</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">Research</span>
+            <span class="stat-label">Markets / Data</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">Web</span>
+            <span class="stat-label">Vite / FastAPI / Docker</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">Notes</span>
+            <span class="stat-label">Maps / Writing</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-motion-section="boundaries">
+        <span class="section-kicker liquid-glass reveal" data-motion="section-label">Boundaries</span>
+        <h2 class="section-heading reveal" data-motion="section-heading">公开内容与私人工作区，各自有边界。</h2>
+        <div class="testimonial-grid">
+          <article class="testimonial-card liquid-glass reveal" data-motion="boundary-card">
+            <p class="quote">Open to read.</p>
+            <p>个人介绍、项目和文章保持公开，访问不需要额外权限。</p>
+            <div class="byline">个人主页</div>
+            <div class="role">duskrain.cn</div>
+          </article>
+          <article class="testimonial-card liquid-glass reveal" data-motion="boundary-card">
+            <p class="quote">Quiet by design.</p>
+            <p>状态看板只展示必要信息，默认不提供控制操作。</p>
+            <div class="byline">状态看板</div>
+            <div class="role">duskrain.cn/dashboard</div>
+          </article>
+          <article class="testimonial-card liquid-glass reveal" data-motion="boundary-card">
+            <p class="quote">Private by default.</p>
+            <p>管理、交易和内部接口留在认证之后，不从公开页面直接暴露。</p>
+            <div class="byline">受保护区域</div>
+            <div class="role">Authelia protected</div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <section class="guestbook-section" id="guestbook" aria-labelledby="guestbook-title">
+      <div class="guestbook-inner">
+        <div class="guestbook-heading reveal">
+          <span class="section-kicker liquid-glass">Guestbook</span>
+          <h2 class="section-heading" id="guestbook-title">留一句话。</h2>
+          <p class="section-lede">公开可读，登录后可以留言。这里先作为小范围测试。</p>
+        </div>
+
+        <div class="guestbook-panel liquid-glass reveal">
+          <form class="guestbook-form" data-guestbook-form hidden>
+            <label for="guestbook-message">留言内容</label>
+            <textarea id="guestbook-message" name="body" maxlength="500" rows="4" placeholder="写点什么……" required></textarea>
+            <div class="guestbook-form-footer">
+              <span><span data-guestbook-count>0</span> / 500</span>
+              <button class="button primary liquid-glass-strong" type="submit">发布留言</button>
+            </div>
+          </form>
+          <div class="guestbook-signin" data-guestbook-signin>
+            <p>登录后才能发布留言。</p>
+            <a class="button primary liquid-glass-strong" href="/login/?next=/%23guestbook">登录</a>
+          </div>
+          <p class="guestbook-status" data-guestbook-status role="status" aria-live="polite"></p>
+          <div class="guestbook-list" data-guestbook-list aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-cta" id="contact">
+      <div class="footer-inner">
+        <h2 class="footer-title reveal" data-motion="footer-item">The work stays public.</h2>
+        <p class="footer-copy reveal" data-motion="footer-item">
+          公开联系目前以 GitHub 为主。项目记录和文章会持续补充，敏感操作仍留在受保护区域。
+        </p>
+        <div class="footer-actions reveal" data-motion="footer-item">
+          <a class="button primary liquid-glass-strong" href="https://github.com/ETO-ze" target="_blank" rel="noopener noreferrer">在 GitHub 联系 <span class="button-icon" aria-hidden="true">→</span></a>
+          <a class="button solid" href="/dashboard/">查看状态</a>
+        </div>
+        <div class="footer-bar">
+          <span>© 2026 DuskRain.</span>
+          <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="#work">Work</a>
+            <a href="/stock-analysis/">Stock</a>
+            <a href="/privacy/">隐私</a>
+            <a href="/terms/">条款</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+  <script src="/personal/personal.js?v=20260825a"></script>
+</body>
+</html>

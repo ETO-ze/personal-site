@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'" />
+    <title>站内信发布 · DuskRain</title>
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="stylesheet" href="/account/messages/messages.css?v=20260831a" />
+  </head>
+  <body>
+    <div class="message-shell">
+      <nav class="message-nav" aria-label="站内信管理导航">
+        <a class="brand" href="/account/">
+          <span class="brand-mark" aria-hidden="true">DR</span>
+          <span>DUSKRAIN <small>MESSAGE STUDIO</small></span>
+        </a>
+        <a class="back-link" href="/account/">返回账户中心</a>
+      </nav>
+
+      <main>
+        <section class="access-card" data-access data-state="loading" aria-live="polite">
+          <p class="eyebrow">SECURE OWNER ROUTE</p>
+          <h1 data-access-title>正在验证发布权限</h1>
+          <p data-access-copy>正在读取当前登录会话。</p>
+        </section>
+
+        <div data-message-admin hidden>
+          <header class="message-hero">
+            <div>
+              <p class="eyebrow">MEMBER COMMUNICATION</p>
+              <h1>站内信<br /><em>发布台</em></h1>
+            </div>
+            <p>编辑给会员的更新、公告或推文。先保存草稿，确认后再发布；需要时可在发布当次同步发送邮件。</p>
+          </header>
+
+          <div class="message-workspace">
+            <form class="composer" data-message-form>
+              <div class="section-heading">
+                <div><p class="eyebrow">COMPOSE</p><h2 data-form-title>编写新消息</h2></div>
+                <button type="button" class="quiet-button" data-reset>新建</button>
+              </div>
+              <input type="hidden" name="id" />
+              <label class="field">
+                <span>标题</span>
+                <input name="title" type="text" maxlength="96" required placeholder="例如：本月持仓更新" />
+              </label>
+              <label class="field">
+                <span>正文</span>
+                <textarea name="body" rows="10" maxlength="3000" required placeholder="写下想推送给会员的内容……"></textarea>
+                <small><b data-body-count>0</b> / 3000</small>
+              </label>
+              <label class="field">
+                <span>相关链接（可选）</span>
+                <input name="link_url" type="text" maxlength="300" inputmode="url" placeholder="/account/investment/ 或 https://example.com" />
+                <small>仅允许本站相对地址或 HTTPS 链接。</small>
+              </label>
+
+              <div class="form-split">
+                <label class="field">
+                  <span>发送对象</span>
+                  <select name="audience">
+                    <option value="all">全部注册用户</option>
+                    <option value="selected">指定用户</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>消息状态</span>
+                  <select name="status">
+                    <option value="draft">保存草稿</option>
+                    <option value="published">立即发布</option>
+                  </select>
+                </label>
+              </div>
+
+              <section class="audience-picker" data-audience-picker hidden aria-labelledby="audience-picker-title">
+                <div class="picker-heading">
+                  <div><span id="audience-picker-title">选择会员</span><small data-selected-count>已选择 0 人</small></div>
+                  <input type="search" data-user-search placeholder="搜索昵称或邮箱" aria-label="搜索会员" />
+                </div>
+                <div class="user-list" data-user-list></div>
+              </section>
+
+              <label class="email-option">
+                <input type="checkbox" name="send_email_on_publish" />
+                <span aria-hidden="true"></span>
+                <b>发布时同时发送邮件</b>
+                <small>默认关闭；只有本次状态为“立即发布”时才可选择。</small>
+              </label>
+
+              <p class="form-status" data-form-status aria-live="polite"></p>
+              <button type="submit" class="primary-button" data-submit>保存草稿</button>
+            </form>
+
+            <section class="message-history" aria-labelledby="history-title">
+              <div class="section-heading">
+                <div><p class="eyebrow">ARCHIVE</p><h2 id="history-title">发布记录</h2></div>
+                <span class="record-count" data-record-count>0 条</span>
+              </div>
+              <div class="history-list" data-history-list>
+                <p class="empty-state">正在读取消息记录……</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="/account/messages/messages.js?v=20260831a"></script>
+  </body>
+</html>

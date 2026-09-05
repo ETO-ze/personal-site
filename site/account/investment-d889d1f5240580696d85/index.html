@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Investment Control · DuskRain</title>
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="stylesheet" href="/account/investment/investment.css?v=20260829b" />
+    <link rel="stylesheet" href="/account/investment-d889d1f5240580696d85/admin.css?v=20260831a" />
+  </head>
+  <body class="admin-body">
+    <div class="admin-shell">
+      <header class="admin-nav">
+        <a class="ledger-brand" href="/account/">
+          <span class="brand-mark" aria-hidden="true">DR</span>
+          <span>DuskRain <small>Owner control</small></span>
+        </a>
+        <a class="public-link" href="/account/investment/" target="_blank" rel="noreferrer">查看公开页 ↗</a>
+      </header>
+
+      <main>
+        <section class="access-card" data-admin-status data-state="loading">
+          <p class="eyebrow">SECURE OWNER ROUTE</p>
+          <h1 data-status-title>正在验证管理权限</h1>
+          <p data-status-copy>正在读取当前登录会话。</p>
+        </section>
+
+        <div data-admin-content hidden>
+          <section class="admin-overview">
+            <div>
+              <p class="eyebrow">USD · FIFO · TRADE25</p>
+              <h1>Investment<br /><em>Control Ledger</em></h1>
+            </div>
+            <div class="account-balance-grid" data-account-balances></div>
+          </section>
+
+          <section class="admin-workspace">
+            <form class="transaction-editor" data-transaction-form>
+              <div class="editor-heading">
+                <div>
+                  <p class="eyebrow">TRANSACTION ENTRY</p>
+                  <h2 data-editor-title>新增流水</h2>
+                </div>
+                <button type="button" class="quiet-button" data-reset-form>清空</button>
+              </div>
+              <input type="hidden" name="id" />
+              <div class="form-grid">
+                <label>
+                  <span>账户</span>
+                  <select name="account_id" required data-account-select></select>
+                </label>
+                <label>
+                  <span>类型</span>
+                  <select name="transaction_type" required>
+                    <option value="buy">买入</option>
+                    <option value="sell">卖出</option>
+                    <option value="deposit">入金</option>
+                    <option value="withdrawal">出金</option>
+                    <option value="dividend">股息</option>
+                    <option value="fee">单独费用 / ADR Fee</option>
+                    <option value="tax">单独税费</option>
+                  </select>
+                </label>
+                <label>
+                  <span>日期</span>
+                  <input type="date" name="trade_date" required />
+                </label>
+                <label>
+                  <span>成交时间（可选）</span>
+                  <input type="time" name="trade_time" />
+                </label>
+                <label data-field="symbol">
+                  <span>美股代码</span>
+                  <input name="symbol" maxlength="12" autocomplete="off" placeholder="AAPL" />
+                </label>
+                <label data-field="quantity">
+                  <span>数量</span>
+                  <input type="number" name="quantity" min="0.000001" step="0.000001" inputmode="decimal" placeholder="10" />
+                </label>
+                <label data-field="unit_price">
+                  <span>成交价（USD）</span>
+                  <input type="number" name="unit_price" min="0.0001" step="0.0001" inputmode="decimal" placeholder="185.2400" />
+                </label>
+                <label data-field="amount" hidden>
+                  <span data-amount-label>金额（USD）</span>
+                  <input type="number" name="amount" min="0.000001" step="0.000001" inputmode="decimal" placeholder="1000.00" />
+                </label>
+                <label data-field="tax">
+                  <span>税费（USD，可选）</span>
+                  <input type="number" name="tax" min="0" step="0.000001" inputmode="decimal" value="0.00" />
+                </label>
+                <label data-field="fee_mode">
+                  <span>交易手续费</span>
+                  <select name="fee_mode">
+                    <option value="auto">Trade25 自动计算</option>
+                    <option value="manual">按账单修正</option>
+                  </select>
+                </label>
+                <label data-field="fee" hidden>
+                  <span>实际手续费（USD）</span>
+                  <input type="number" name="fee" min="0" step="0.01" inputmode="decimal" value="0.00" />
+                </label>
+                <label class="full-field">
+                  <span>备注</span>
+                  <textarea name="note" maxlength="240" rows="3" placeholder="可记录成交单号、ADR 费用来源或其他说明"></textarea>
+                </label>
+              </div>
+              <div class="fee-preview" data-fee-preview>
+                <span><i data-preview-gross-label>预计成交金额</i> <strong data-preview-gross>$0.00</strong></span>
+                <span><i data-preview-fee-label>自动手续费</i> <strong data-preview-fee>$0.00</strong></span>
+                <small data-preview-copy>Trade25 买入佣金为 $0。</small>
+              </div>
+              <section class="trade-delivery" data-trade-delivery aria-labelledby="trade-delivery-title">
+                <div class="trade-delivery-heading">
+                  <div>
+                    <p class="eyebrow">DELIVERY CONTROL</p>
+                    <h3 id="trade-delivery-title">本次邮件通知</h3>
+                  </div>
+                  <label class="switch-control">
+                    <input type="checkbox" name="send_email" checked />
+                    <span aria-hidden="true"></span>
+                    <b>发送邮件</b>
+                  </label>
+                </div>
+                <p>只影响本次新增买卖。你可以取消整封邮件，或只勾选需要收到这笔操作的地址。</p>
+                <fieldset class="recipient-picker">
+                  <legend>选择收件人</legend>
+                  <div data-transaction-recipients></div>
+                </fieldset>
+              </section>
+              <p class="form-status" data-form-status aria-live="polite"></p>
+              <button type="submit" class="save-button" data-save-button>保存流水</button>
+            </form>
+
+            <aside class="account-editor">
+              <div class="editor-heading">
+                <div><p class="eyebrow">ACCOUNTS</p><h2>账户名称</h2></div>
+              </div>
+              <div data-account-editors></div>
+              <p class="account-note">账户名称会同步到公开持仓页；原始现金余额不会公开。</p>
+              <form class="notification-form" data-notification-form>
+                <div class="notification-heading">
+                  <div>
+                    <p class="eyebrow">TRADE EMAIL</p>
+                    <h3>通知通讯录</h3>
+                  </div>
+                  <span data-notification-count>0 个地址</span>
+                </div>
+                <label>
+                  <span>收件邮箱（每行一个，最多 10 个）</span>
+                  <textarea name="recipients" rows="4" placeholder="name@example.com"></textarea>
+                </label>
+                <p>这里保存可选收件人。新增买入或卖出时可逐个选择；编辑、删除与批量导入不会发信。邮件执行人为所选投资账户名称。</p>
+                <p class="notification-status" data-notification-status aria-live="polite"></p>
+                <button type="submit" class="quiet-button">保存通知通讯录</button>
+              </form>
+            </aside>
+          </section>
+
+          <section class="transaction-history">
+            <div class="history-heading">
+              <div><p class="eyebrow">LEDGER HISTORY</p><h2>全部流水</h2></div>
+              <div class="history-actions">
+                <span data-record-count>0 条</span>
+                <button type="button" class="quiet-button" data-export>导出 CSV</button>
+              </div>
+            </div>
+            <div class="history-list" data-transaction-list></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="/account/investment-d889d1f5240580696d85/admin.js?v=20260831a"></script>
+  </body>
+</html>

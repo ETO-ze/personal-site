@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#020510" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com https://*.googleusercontent.com; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'" />
+    <title>账户中心 · DuskRain</title>
+    <meta name="description" content="管理 DuskRain 个人资料、登录方式与设备会话。" />
+    <link rel="icon" href="/assets/favicon.ico?v=20260509a" sizes="any" />
+    <link rel="stylesheet" href="/auth/auth.css?v=20260831a" />
+  </head>
+  <body data-page="account">
+    <div class="auth-shell">
+      <nav class="auth-nav" aria-label="账户页导航">
+        <a class="brand" href="/">
+          <img src="/assets/site-icon.png?v=20260509a" alt="" width="34" height="34" />
+          <span>DUSKRAIN</span>
+        </a>
+        <div class="nav-actions">
+          <a class="nav-link" href="/">主站</a>
+          <button class="nav-link nav-button" type="button" data-logout>退出登录</button>
+        </div>
+      </nav>
+
+      <main class="account-stage">
+        <header class="account-hero">
+          <div>
+            <p class="kicker">Community account</p>
+            <h1>欢迎回来，<br /><span data-user-name>正在读取身份</span>。</h1>
+            <p class="lede">管理公开资料、登录方式与当前保持登录的设备。</p>
+          </div>
+          <section class="info-card" data-session-status data-state="checking" aria-live="polite">
+            <div class="status-head">
+              <span class="status-label">Session state</span>
+              <span class="status-dot" aria-hidden="true"></span>
+            </div>
+            <h2 class="status-title" data-status-title>正在确认身份</h2>
+            <p class="status-copy" data-status-copy>正在从 DuskRain 账户服务读取会话。</p>
+          </section>
+        </header>
+
+        <div class="account-grid">
+          <section class="info-card identity-card" aria-labelledby="identity-title">
+            <div class="avatar-mark" aria-hidden="true">
+              <span data-user-initial>D</span>
+              <img data-user-avatar alt="" referrerpolicy="no-referrer" hidden>
+            </div>
+            <span class="mini-label">Verified identity</span>
+            <h2 class="identity-name" id="identity-title" data-user-name>正在读取身份</h2>
+            <dl class="identity-list">
+              <div><dt>Account ID</dt><dd data-user-username>—</dd></div>
+              <div><dt>Email</dt><dd data-user-email>—</dd></div>
+              <div><dt>Location</dt><dd data-user-location>未填写</dd></div>
+              <div><dt>Groups</dt><dd data-user-groups>—</dd></div>
+              <div><dt>Connected</dt><dd data-user-providers>—</dd></div>
+            </dl>
+          </section>
+
+          <section class="info-card services-panel" aria-labelledby="services-title">
+            <div class="services-head">
+              <div>
+                <span class="mini-label">Profile & security</span>
+                <h2 id="services-title">个人中心</h2>
+              </div>
+            </div>
+            <div class="account-forms">
+              <section class="connections inbox-panel" aria-labelledby="inbox-title">
+                <div class="settings-title inbox-heading">
+                  <div><span class="mini-label">Member inbox</span><h3 id="inbox-title">站内信</h3></div>
+                  <span class="unread-badge" data-unread-badge hidden>0 条未读</span>
+                </div>
+                <div class="inbox-layout">
+                  <div class="inbox-list" data-message-list>
+                    <p class="inbox-empty">正在读取站内信……</p>
+                  </div>
+                  <article class="message-detail" data-message-detail aria-live="polite">
+                    <span class="mini-label">Message detail</span>
+                    <h4>选择一条消息</h4>
+                    <p>在左侧选择消息后，这里会显示完整内容。</p>
+                  </article>
+                </div>
+                <p class="connection-note" data-message-status aria-live="polite"></p>
+              </section>
+
+              <form class="setting-form" data-profile-form>
+                <label>
+                  <span>公开昵称</span>
+                  <input name="display_name" type="text" autocomplete="nickname" minlength="2" maxlength="32" required />
+                </label>
+                <label class="wide-field">
+                  <span>个人简介</span>
+                  <textarea name="bio" rows="3" maxlength="240" placeholder="简单介绍你正在做的事情"></textarea>
+                </label>
+                <label>
+                  <span>所在地</span>
+                  <input name="location" type="text" autocomplete="address-level2" maxlength="64" placeholder="例如 Hangzhou" />
+                </label>
+                <label>
+                  <span>个人网站</span>
+                  <input name="website_url" type="url" autocomplete="url" maxlength="200" placeholder="https://example.com" />
+                </label>
+                <button type="submit">保存资料</button>
+                <p data-profile-status aria-live="polite"></p>
+              </form>
+
+              <section class="connections" aria-labelledby="connections-title">
+                <div class="settings-title"><div><span class="mini-label">Sign-in methods</span><h3 id="connections-title">账号绑定</h3></div></div>
+                <div class="connection-list">
+                  <article class="connection-item"><div class="connection-icon">@</div><div><strong>邮箱</strong><span data-connection-email>—</span></div><span class="connection-state verified">已验证</span></article>
+                  <article class="connection-item" data-connection="google"><div class="connection-icon">G</div><div><strong>Google</strong><span data-connection-detail>未绑定</span></div><a href="/api/auth/oauth/google/connect">绑定</a></article>
+                  <article class="connection-item" data-connection="github"><div class="connection-icon">GH</div><div><strong>GitHub</strong><span data-connection-detail>未绑定</span></div><a href="/api/auth/oauth/github/connect">绑定</a></article>
+                  <article class="connection-item is-disabled"><div class="connection-icon">+86</div><div><strong>手机号</strong><span>需要接入短信验证码服务</span></div><button type="button" disabled>待配置</button></article>
+                </div>
+                <p class="connection-note" data-connection-status aria-live="polite"></p>
+              </section>
+
+              <section class="connections" aria-labelledby="devices-title">
+                <div class="settings-title"><div><span class="mini-label">Active sessions</span><h3 id="devices-title">登录设备</h3></div><button type="button" data-revoke-sessions>退出其他设备</button></div>
+                <div class="device-list" data-device-list><p class="device-empty">正在读取设备记录…</p></div>
+                <p class="connection-note" data-session-action-status aria-live="polite"></p>
+              </section>
+
+              <section class="connections owner-tools" data-owner-tools hidden aria-labelledby="owner-tools-title">
+                <div class="settings-title">
+                  <div><span class="mini-label">Owner tools</span><h3 id="owner-tools-title">站点管理</h3></div>
+                </div>
+                <a class="admin-entry" href="/account/backers/">
+                  <span class="connection-icon">¥</span>
+                  <span><strong>赞助榜管理</strong><small>新增、编辑、排序与隐藏公开赞助记录</small></span>
+                  <b>进入 <span aria-hidden="true">›</span></b>
+                </a>
+                <a class="admin-entry" href="/account/messages/">
+                  <span class="connection-icon">信</span>
+                  <span><strong>站内信发布</strong><small>编写草稿、选择会员并发布站内信或邮件</small></span>
+                  <b>进入 <span aria-hidden="true">›</span></b>
+                </a>
+              </section>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="auth-footer">
+        <span>© 2026 DuskRain · Community account</span>
+        <button type="button" data-logout>结束当前会话</button>
+      </footer>
+    </div>
+    <script src="/auth/session.js?v=20260831a"></script>
+  </body>
+</html>

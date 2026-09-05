@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DuskRain 个人官网</title>
+  <meta name="description" content="DuskRain 个人主页，收录公开项目、研究笔记、工具作品和联系方式。">
+  <link rel="canonical" href="https://duskrain.cn/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="DuskRain 个人官网">
+  <meta property="og:description" content="DuskRain 个人主页，收录公开项目、研究笔记、工具作品和联系方式。">
+  <meta property="og:url" content="https://duskrain.cn/">
+  <link rel="icon" href="/assets/favicon.ico?v=20260509a" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png?v=20260509a">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20260509a">
+  <link rel="preload" as="image" href="/personal/assets/duskrain-planet-horizon-4k.avif?v=20260714a" type="image/avif" media="(min-width: 681px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/personal/assets/duskrain-planet-horizon-mobile.avif?v=20260714a" type="image/avif" media="(max-width: 680px)" fetchpriority="high">
+    <style>
+/* Personal site styles. Keep page structure in index.html. */
+
+    * {
+      box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.nav-auth {
+  max-width: 210px;
+}
+
+.nav-auth[data-authenticated="true"] {
+  padding-left: 6px;
+}
+
+.nav-auth [data-auth-label] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-avatar,
+.guestbook-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(102, 203, 255, 0.4), rgba(79, 123, 255, 0.34));
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.nav-avatar img,
+.guestbook-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.guestbook-section {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 96px 0 40px;
+}
+
+.guestbook-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(420px, 1.28fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+
+.guestbook-heading .section-heading {
+  margin-bottom: 20px;
+  font-size: clamp(3.15rem, 5.8vw, 5.5rem);
+  line-height: 0.96;
+}
+
+.guestbook-panel {
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 30px;
+}
+
+.guestbook-form label {
+  display: block;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.88rem;
+}
+
+.guestbook-form textarea {
+  width: 100%;
+  min-height: 124px;
+  resize: vertical;
+  padding: 15px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  outline: none;
+  background: rgba(1, 4, 14, 0.48);
+  color: #fff;
+  font: inherit;
+  line-height: 1.65;
+}
+
+.guestbook-form textarea:focus {
+  border-color: rgba(107, 207, 255, 0.72);
+  box-shadow: 0 0 0 3px rgba(97, 227, 255, 0.1);
+}
+
+.guestbook-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.78rem;
+}
+
+.guestbook-form-footer .button {
+  min-height: 42px;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+}
+
+.guestbook-form-footer .button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.guestbook-signin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.guestbook-signin p,
+.guestbook-status,
+.guestbook-empty {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.guestbook-status {
+  min-height: 22px;
+  padding-top: 14px;
+  font-size: 0.82rem;
+}
+
+.guestbook-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.guestbook-entry {
+  padding: 17px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(2, 5, 16, 0.35);
+}
+
+.guestbook-entry header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.guestbook-entry header > div {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.guestbook-entry strong {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guestbook-entry time {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.72rem;
+}
+
+.guestbook-entry > p {
+  margin: 13px 0 0 41px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.guestbook-delete {
+  margin-left: auto;
+  padding: 5px 8px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.74rem;
+}
+
+.guestbook-delete:hover {
+  color: #ff9d9d;
+}
+
+@media (max-width: 820px) {
+  .guestbook-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-auth {
+    max-width: 150px;
+  }
+
+  .guestbook-section {
+    width: min(100% - 24px, 1180px);
+    padding-top: 72px;
+  }
+
+  .guestbook-panel {
+    padding: 18px;
+    border-radius: 24px;
+  }
+
+  .guestbook-signin {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .guestbook-entry > p {
+    margin-left: 0;
+  }
+}
+
+    :root {
+      color-scheme: dark;
+      --bg: #030303;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.64);
+      --soft: rgba(255, 255, 255, 0.08);
+      --line: rgba(255, 255, 255, 0.18);
+      --line-strong: rgba(255, 255, 255, 0.34);
+      --glass-bg: rgba(255, 255, 255, 0.045);
+      --glass-strong: rgba(255, 255, 255, 0.075);
+      --cyan: #9deeff;
+      --gold: #f6d690;
+      --rose: #ff9eb7;
+      --green: #9af0c3;
+      --mx: 50vw;
+      --my: 20vh;
+      --hero-bg-image: image-set(
+        url("/personal/assets/duskrain-planet-horizon-4k.avif?v=20260714a") type("image/avif"),
+        url("/personal/assets/duskrain-planet-horizon-4k.webp?v=20260714a") type("image/webp"),
+        url("/personal/assets/duskrain-planet-horizon-4k.png?v=20260714a") type("image/png")
+      );
+      --hero-video-opacity: 0;
+    }
+
+    html {
+      min-height: 100%;
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      min-width: 0;
+      min-height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      background: #000;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      font-weight: 400;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: var(--hero-bg-image) center top / cover no-repeat;
+      opacity: 1;
+      filter: none;
+      pointer-events: none;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .no-break {
+      white-space: nowrap;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    .ambient,
+    .cosmic-bg,
+    .noise,
+    .cursor-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .cosmic-bg {
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      opacity: 0;
+      background: transparent;
+      transition: opacity 900ms ease;
+    }
+
+    body.static-reference .cosmic-bg {
+      display: block;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    body.cosmic-ready .cosmic-bg {
+      opacity: 0.96;
+    }
+
+    body.static-reference.cosmic-ready .cosmic-bg {
+      opacity: 0.88;
+    }
+
+    body.cosmic-ready::before {
+      opacity: 0.14;
+      filter: saturate(0.58) contrast(1.04);
+    }
+
+    body.static-reference.cosmic-ready::before,
+    body.static-reference::before {
+      opacity: 0.98;
+      filter: saturate(1.04) contrast(1.05);
+    }
+
+    .ambient {
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(0, 113, 227, 0.12), transparent 0, transparent 34%),
+        radial-gradient(circle at 78% 62%, rgba(41, 151, 255, 0.075), transparent 0, transparent 30%);
+      filter: blur(48px);
+      opacity: 0.54;
+    }
+
+    .noise {
+      z-index: 2;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.52), transparent 92%);
+      opacity: 0.12;
+      mix-blend-mode: screen;
+    }
+
+    .cursor-glow {
+      z-index: 8;
+      background:
+        radial-gradient(circle 170px at var(--mx) var(--my), rgba(255, 255, 255, 0.052), transparent 68%),
+        radial-gradient(circle 420px at var(--mx) var(--my), rgba(41, 151, 255, 0.056), transparent 74%);
+      mix-blend-mode: screen;
+      opacity: 0.62;
+      transition: background 0.16s ease-out, opacity 0.2s ease;
+    }
+
+    .site {
+      position: relative;
+      z-index: 3;
+      min-height: 100vh;
+    }
+
+    .nav {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 8px;
+      border-radius: 999px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px 6px 6px;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .nav-links a {
+      padding: 9px 13px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.9rem;
+      font-weight: 400;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 15px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .liquid-glass,
+    .liquid-glass-strong,
+    .nav-cta,
+    .button,
+    .button.solid,
+    .button.text {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.055);
+      background-blend-mode: luminosity;
+      border: 0;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 18px 70px rgba(0, 0, 0, 0.26);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .liquid-glass-strong {
+      background: var(--glass-strong);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 24px 80px rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(42px);
+      -webkit-backdrop-filter: blur(42px);
+    }
+
+    .nav.liquid-glass {
+      position: fixed;
+    }
+
+    .liquid-glass::before,
+    .liquid-glass-strong::before,
+    .nav-cta::before,
+    .button::before,
+    .button.solid::before,
+    .button.text::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1.2px;
+      border-radius: inherit;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.54) 0%,
+        rgba(255, 255, 255, 0.16) 24%,
+        rgba(255, 255, 255, 0) 45%,
+        rgba(255, 255, 255, 0) 58%,
+        rgba(255, 255, 255, 0.14) 80%,
+        rgba(255, 255, 255, 0.46) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .hero {
+      position: relative;
+      min-height: min(100svh, 1040px);
+      overflow: hidden;
+      padding: 116px 20px 86px;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(64, 156, 255, 0.08), transparent 0, transparent 34%);
+    }
+
+    .hero-video {
+      display: none;
+    }
+
+    .hero::after {
+      display: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(1180px, 100%);
+      min-height: min(calc(100svh - 202px), 740px);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 38px;
+      padding: 4px 13px 4px 5px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.86rem;
+      font-weight: 400;
+    }
+
+    .badge strong {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: #fff;
+      color: #050505;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      display: inline-flex;
+      align-items: baseline;
+      max-width: none;
+      margin: 30px 0 0;
+      color: #fff;
+      font-size: 9.2rem;
+      line-height: 0.82;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .wordmark-dusk {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .wordmark-rain {
+      margin-left: 0.04em;
+      font-family: "Bodoni 72", "Bodoni MT", Didot, "Iowan Old Style", Baskerville, Georgia, serif;
+      font-size: 1.04em;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero-lede {
+      max-width: 620px;
+      margin: 28px auto 0;
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 1.45rem;
+      line-height: 1.5;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button.primary {
+      color: #fff;
+      background:
+        radial-gradient(circle at 28% 0%, rgba(255, 255, 255, 0.34), transparent 0, transparent 46%),
+        linear-gradient(180deg, rgba(66, 165, 245, 0.48), rgba(21, 101, 192, 0.3));
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 18px 48px rgba(66, 165, 245, 0.2);
+    }
+
+    .button.solid {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.065);
+    }
+
+    .button.text {
+      padding: 0 18px;
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .button-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      margin-right: -8px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 8px 22px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .function-hub {
+      position: relative;
+      z-index: 6;
+      width: min(1180px, calc(100% - 36px));
+      margin: -88px auto 0;
+      padding: 24px;
+      border-radius: 32px;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .function-hub.liquid-glass {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .function-hub.liquid-glass::before {
+      display: none;
+    }
+
+    .function-hub-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+      padding: 4px 4px 0;
+    }
+
+    .function-hub-head h2 {
+      margin: 0;
+      max-width: 680px;
+      font-size: 3.2rem;
+      line-height: 1.04;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-shadow: 0 3px 24px rgba(0, 0, 0, 0.92);
+    }
+
+    .function-hub-head p {
+      max-width: 460px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.74);
+      line-height: 1.6;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92);
+    }
+
+    .function-groups {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .function-group {
+      min-width: 0;
+      min-height: 238px;
+      padding: 26px 22px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      background: transparent;
+    }
+
+    .function-group:last-child {
+      border-right: 0;
+    }
+
+    .function-group h3 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+    }
+
+    .function-group p {
+      min-height: 82px;
+      margin: 0 0 14px;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 0.98rem;
+      line-height: 1.62;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+    }
+
+    .function-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .function-buttons .button {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 0.84rem;
+    }
+
+    .section {
+      position: relative;
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 90px 0;
+      scroll-margin-top: 112px;
+    }
+
+    .function-hub,
+    .start-panel,
+    .footer-cta {
+      scroll-margin-top: 112px;
+    }
+
+    .section.compact {
+      padding-top: 64px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      margin-bottom: 18px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      max-width: 780px;
+      margin: 0;
+      font-size: 4.5rem;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .section-lede {
+      max-width: 620px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.72;
+    }
+
+    .start-panel {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 430px;
+      margin-top: 0;
+      padding-top: 72px;
+      overflow: hidden;
+      text-align: center;
+      background: transparent;
+    }
+
+    .start-panel video {
+      display: none;
+    }
+
+    .start-panel::before,
+    .start-panel::after {
+      display: none;
+    }
+
+    .start-content {
+      position: relative;
+      z-index: 2;
+      width: min(780px, calc(100% - 32px));
+      padding: 48px 22px 64px;
+    }
+
+    .start-content .section-heading,
+    .start-content .section-lede {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .chess {
+      display: grid;
+      gap: 36px;
+      margin-top: 42px;
+    }
+
+    .chess-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .chess-row.reverse {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    }
+
+    .chess-copy,
+    .visual-frame,
+    .feature-card,
+    .stat-panel,
+    .testimonial-card {
+      border-radius: 18px;
+    }
+
+    .chess-copy {
+      padding: 32px;
+    }
+
+    .chess-copy h3,
+    .feature-card h3,
+    .testimonial-card h3 {
+      margin: 0 0 14px;
+      font-size: 1.9rem;
+      line-height: 1.15;
+      font-weight: 500;
+      text-wrap: balance;
+    }
+
+    .chess-copy p,
+    .feature-card p,
+    .testimonial-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.72;
+      font-size: 1rem;
+    }
+
+    .chess-copy .button {
+      margin-top: 24px;
+    }
+
+    .visual-frame {
+      min-width: 0;
+      padding: 10px;
+      aspect-ratio: 16 / 10;
+      position: relative;
+    }
+
+    .visual-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      filter: saturate(0.92) contrast(1.02);
+    }
+
+    .visual-frame picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .visual-frame::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 12px;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, transparent 34%, rgba(0, 0, 0, 0.36) 100%),
+        radial-gradient(circle at 50% 50%, transparent 0, rgba(0, 0, 0, 0.36) 100%);
+      pointer-events: none;
+    }
+
+    .visual-frame.game-frame {
+      width: min(100%, 300px);
+      justify-self: center;
+      aspect-ratio: 9 / 16;
+      background: rgba(4, 12, 26, 0.7);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .feature-card {
+      min-width: 0;
+      padding: 24px;
+    }
+
+    .feature-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 22px;
+      border-radius: 50%;
+      color: #050505;
+      font-weight: 600;
+    }
+
+    .feature-icon.cyan {
+      background: var(--cyan);
+    }
+
+    .feature-icon.gold {
+      background: var(--gold);
+    }
+
+    .feature-icon.rose {
+      background: var(--rose);
+    }
+
+    .feature-icon.green {
+      background: var(--green);
+    }
+
+    .stats-section {
+      position: relative;
+      width: 100%;
+      min-height: 420px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 74px 18px;
+      background: transparent;
+    }
+
+    .stats-section video {
+      display: none;
+    }
+
+    .stats-section::before,
+    .stats-section::after {
+      display: none;
+    }
+
+    .stat-panel {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      width: min(1040px, 100%);
+      padding: 42px;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .stat {
+      min-width: 0;
+      text-align: center;
+      padding: 0 18px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 3.5rem;
+      line-height: 0.95;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .testimonial-card {
+      padding: 28px;
+    }
+
+    .quote {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.8rem;
+      line-height: 1.15;
+    }
+
+    .byline {
+      margin-top: 24px;
+      color: rgba(255, 255, 255, 0.86);
+      font-weight: 500;
+    }
+
+    .role {
+      color: rgba(255, 255, 255, 0.48);
+      font-size: 0.88rem;
+    }
+
+    .footer-cta {
+      position: relative;
+      min-height: 580px;
+      overflow: hidden;
+      padding: 120px 20px 40px;
+      text-align: center;
+      background: transparent;
+    }
+
+    .footer-cta video {
+      display: none;
+    }
+
+    .footer-cta::before,
+    .footer-cta::after {
+      display: none;
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(920px, 100%);
+      min-height: 420px;
+      margin: 0 auto;
+    }
+
+    .footer-title {
+      max-width: 780px;
+      margin: 0;
+      font-size: 5.4rem;
+      line-height: 0.92;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .footer-copy {
+      max-width: 620px;
+      margin: 24px auto 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.72;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      margin-top: auto;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.46);
+      font-size: 0.82rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.48);
+      text-decoration: none;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      filter: blur(10px);
+      transition: opacity 0.7s ease, transform 0.7s ease, filter 0.7s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+    }
+
+    @media (min-width: 1800px) {
+      .hero h1 {
+        font-size: 10.4rem;
+      }
+
+      .hero-lede {
+        font-size: 1.55rem;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        top: 12px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: 880px;
+        padding-top: 112px;
+      }
+
+      .hero-inner {
+        min-height: 708px;
+      }
+
+      .hero h1 {
+        font-size: 7rem;
+      }
+
+      .hero-lede {
+        font-size: 1.3rem;
+      }
+
+      .chess-row,
+      .chess-row.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .chess-row.reverse .visual-frame {
+        order: 2;
+      }
+
+      .function-hub-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .function-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .function-group:nth-child(2n) {
+        border-right: 0;
+      }
+
+      .function-group:nth-child(-n + 2) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .section-heading {
+        font-size: 3.8rem;
+      }
+
+      .stat-value {
+        font-size: 3.1rem;
+      }
+
+      .footer-title {
+        font-size: 4.5rem;
+      }
+
+      .feature-grid,
+      .stat-panel,
+      .testimonial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stat {
+        border-right: 0;
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --hero-bg-image: image-set(
+          url("/personal/assets/duskrain-planet-horizon-mobile.avif?v=20260714a") type("image/avif"),
+          url("/personal/assets/duskrain-planet-horizon-mobile.webp?v=20260714a") type("image/webp"),
+          url("/personal/assets/duskrain-planet-horizon-mobile.png?v=20260714a") type("image/png")
+        );
+      }
+
+      .cursor-glow {
+        display: none;
+      }
+
+      .nav {
+        width: min(100% - 20px, 1180px);
+      }
+
+      .brand span {
+        display: none;
+      }
+
+      .nav-cta {
+        min-height: 38px;
+        padding: 0 13px;
+        font-size: 0.84rem;
+      }
+
+      .hero {
+        min-height: 820px;
+        padding: 102px 12px 28px;
+      }
+
+      .hero-inner {
+        min-height: 690px;
+      }
+
+      .hero h1 {
+        font-size: 4.15rem;
+      }
+
+      .hero-lede {
+        max-width: 330px;
+        margin-top: 24px;
+        font-size: 1.08rem;
+      }
+
+      .section-lede,
+      .footer-copy {
+        font-size: 0.98rem;
+      }
+
+      .hero-actions,
+      .footer-actions {
+        width: 100%;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .button.text {
+        width: auto;
+      }
+
+      .function-hub {
+        width: min(100% - 24px, 1180px);
+        margin-top: -44px;
+        padding: 16px;
+      }
+
+      .function-groups {
+        grid-template-columns: 1fr;
+      }
+
+      .function-hub-head h2 {
+        font-size: 2.2rem;
+      }
+
+      .function-group,
+      .function-group:nth-child(2n) {
+        min-height: 0;
+        padding: 24px 4px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .function-group:last-child {
+        border-bottom: 0;
+      }
+
+      .function-group h3 {
+        font-size: 1.42rem;
+      }
+
+      .function-group p {
+        min-height: 0;
+      }
+
+      .function-buttons .button {
+        width: auto;
+        flex: 1 1 auto;
+      }
+
+      .section {
+        width: min(100% - 24px, 1180px);
+        padding: 76px 0;
+      }
+
+      .section-heading {
+        font-size: 2.62rem;
+      }
+
+      .start-panel {
+        min-height: 380px;
+        padding-top: 44px;
+      }
+
+      .start-content {
+        padding: 46px 16px;
+      }
+
+      .chess-copy,
+      .feature-card,
+      .testimonial-card {
+        padding: 22px;
+      }
+
+      .visual-frame {
+        border-radius: 22px;
+      }
+
+      .feature-grid,
+      .stat-panel,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chess-copy h3,
+      .feature-card h3,
+      .testimonial-card h3 {
+        font-size: 1.62rem;
+      }
+
+      .stat-panel {
+        padding: 28px 20px;
+      }
+
+      .stat-value {
+        font-size: 3rem;
+      }
+
+      .quote {
+        font-size: 1.55rem;
+      }
+
+      .footer-cta {
+        min-height: 560px;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .footer-title {
+        font-size: 3.2rem;
+      }
+
+      .footer-bar {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 340px) {
+      .hero h1 {
+        font-size: 3.8rem;
+      }
+    }
+  </style>
+</head>
+<body class="planet-only">
+  <div class="cursor-glow"></div>
+
+  <div class="site">
+    <nav class="nav liquid-glass">
+      <a class="brand" href="/">
+        <img src="/assets/site-icon.png?v=20260509a" alt="DuskRain">
+        <span>DuskRain</span>
+      </a>
+      <div class="nav-links liquid-glass">
+        <a href="#functions">Index</a>
+        <a href="#work">Work</a>
+        <a href="#capabilities">Practice</a>
+        <a href="#contact">Contact</a>
+        <a href="#guestbook">Guestbook</a>
+      </div>
+      <a class="nav-cta nav-auth" href="/login/?next=/" data-auth-link>
+        <span class="nav-avatar" data-auth-avatar hidden>
+          <img data-auth-avatar-image alt="" referrerpolicy="no-referrer" hidden>
+          <span data-auth-avatar-initial aria-hidden="true"></span>
+        </span>
+        <span data-auth-label>Login</span>
+      </a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="badge liquid-glass reveal"><strong data-motion="hero-kicker">DuskRain</strong><span>Projects, research and notes.</span></div>
+        <h1 class="hero-wordmark reveal" data-motion="hero-title" aria-label="DuskRain"><span class="wordmark-dusk">Dusk</span><span class="wordmark-rain">Rain</span></h1>
+        <p class="hero-lede reveal" data-motion="hero-copy">
+          这里收录我持续维护的<span class="no-break">项目</span>、<span class="no-break">研究笔记</span>与公开作品。
+        </p>
+        <div class="hero-actions reveal" data-motion="hero-actions">
+          <a class="button primary liquid-glass-strong" href="#work">浏览项目 <span class="button-icon" aria-hidden="true">→</span></a>
+          <a class="button solid" href="#capabilities">我在做什么</a>
+          <a class="button text" href="/personal/">系统入口</a>
+        </div>
+
+      </div>
+    </header>
+
+    <section class="function-hub liquid-glass" id="functions" data-motion-section="index" aria-label="功能入口分类">
+      <div class="function-hub-head reveal" data-motion="section-intro">
+        <div>
+          <span class="section-kicker liquid-glass">Index</span>
+          <h2>从这里，看看<span class="no-break">我在做什么。</span></h2>
+        </div>
+        <p>内容按作品、工具、研究和记录整理。每个链接都指向可以直接访问的页面或项目。</p>
+      </div>
+
+      <div class="function-groups">
+        <article class="function-group reveal" data-motion="index-item">
+          <h3>作品与主页</h3>
+          <p>个人介绍、公开代码和博客都放在这里，方便快速了解我正在做什么。</p>
+          <div class="function-buttons">
+            <a class="button text" href="/personal/">系统入口</a>
+            <a class="button text" href="#work">公开项目</a>
+            <a class="button text" href="https://github.com/ETO-ze" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="button text" href="https://blog.duskrain.cn/" target="_blank" rel="noopener noreferrer">博客</a>
+          </div>
+        </article>
+
+        <article class="function-group reveal" data-motion="index-item">
+          <h3>工具与自动化</h3>
+          <p>我写过的脚本、桌面工具和自动化流程，主要解决重复而具体的问题。</p>
+          <div class="function-buttons">
+            <a class="button text" href="#capabilities">实践方法</a>
+            <a class="button text" href="https://github.com/ETO-ze/wechat-reply-helper" target="_blank" rel="noopener noreferrer">微信助手</a>
+            <a class="button text" href="https://github.com/ETO-ze" target="_blank" rel="noopener noreferrer">工具仓库</a>
+          </div>
+        </article>
+
+        <article class="function-group reveal" data-motion="index-item">
+          <h3>市场与研究</h3>
+          <p>盘前观察、公司研究和数据看板，用于整理信息并支持独立判断。</p>
+          <div class="function-buttons">
+            <a class="button text" href="/stock-analysis/">美股看盘</a>
+            <a class="button text" href="/dashboard/">Dashboard</a>
+            <a class="button text" href="https://www.duskrain.cn/" target="_blank" rel="noopener noreferrer">交易页面</a>
+          </div>
+        </article>
+
+        <article class="function-group reveal" data-motion="index-item">
+          <h3>记录与生活</h3>
+          <p>地图、日常笔记，以及之后会慢慢补上的长期记录。</p>
+          <div class="function-buttons">
+            <a class="button text" href="/food-map/">美食地图</a>
+            <a class="button text" href="#contact">联系我</a>
+            <a class="button text" href="#stack">技术方向</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="start-panel">
+      <div class="start-content reveal" data-motion-section="about" data-motion="section-intro">
+        <span class="section-kicker liquid-glass">About</span>
+        <h2 class="section-heading">这是我的长期主页。</h2>
+        <p class="section-lede">
+          我会把做过的工具、正在研究的问题和必要的记录陆续整理到这里。内容不求多，但希望每一项都能说明我在做什么。
+        </p>
+        <div class="hero-actions">
+          <a class="button primary liquid-glass-strong" href="#work">查看公开项目 <span class="button-icon" aria-hidden="true">→</span></a>
+          <a class="button solid" href="https://blog.duskrain.cn/" target="_blank" rel="noopener noreferrer">阅读博客</a>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="section compact" id="work" data-motion-section="selected-work">
+        <span class="section-kicker liquid-glass reveal" data-motion="section-label">Selected Work</span>
+        <h2 class="section-heading reveal" data-motion="section-heading">一些正在<span class="no-break">维护的项目。</span></h2>
+        <p class="section-lede reveal" data-motion="section-copy">
+          目前公开展示个人博客、美股看盘、授权数字分身和游戏 Demo。其他工具会在达到可用状态后，再陆续放到这里。
+        </p>
+
+        <div class="chess">
+          <article class="chess-row reveal" data-motion="work-item">
+            <div class="chess-copy liquid-glass">
+              <h3>个人博客</h3>
+              <p>
+                记录技术实现、设计取舍和自动化实践，也会整理阶段性的复盘与阅读笔记。
+              </p>
+              <a class="button primary liquid-glass-strong" href="https://blog.duskrain.cn/" target="_blank" rel="noopener noreferrer">进入博客 <span class="button-icon" aria-hidden="true">→</span></a>
+            </div>
+            <a class="visual-frame liquid-glass" href="https://blog.duskrain.cn/" target="_blank" rel="noopener noreferrer" aria-label="打开个人博客">
+              <picture>
+                <source srcset="/personal/assets/project-food-mobile.avif?v=20260714a" type="image/avif">
+                <img src="/personal/assets/project-food-mobile.webp?v=20260714a" alt="个人博客占位预览" width="800" height="601" loading="lazy" decoding="async">
+              </picture>
+            </a>
+          </article>
+
+          <article class="chess-row reverse reveal" data-motion="work-item">
+            <a class="visual-frame liquid-glass" href="/stock-analysis/" aria-label="打开美股看盘">
+              <picture>
+                <source srcset="/personal/assets/project-market-mobile.avif?v=20260714a" type="image/avif">
+                <img src="/personal/assets/project-market-mobile.webp?v=20260714a" alt="数据工作台预览" width="800" height="570" loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <div class="chess-copy liquid-glass">
+              <h3>美股看盘工作台</h3>
+              <p>
+                整理盘前信息、公司事件与市场状态，为开仓前的研究提供可以回看的依据。
+              </p>
+              <a class="button primary liquid-glass-strong" href="/stock-analysis/">查看工作台 <span class="button-icon" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="chess-row reveal" data-motion="work-item">
+            <div class="chess-copy liquid-glass">
+              <h3>Authorized Digital Twin</h3>
+              <p>
+                以明确授权、AI 身份披露、最小权限和全流程审计为前提的数字分身工程。公开页展示工程边界与当前进展，私人能力仍保持隔离。
+              </p>
+              <a class="button primary liquid-glass-strong" href="/digital-twin/">查看项目 <span class="button-icon" aria-hidden="true">→</span></a>
+            </div>
+            <a class="visual-frame liquid-glass" href="/digital-twin/" aria-label="打开授权数字分身项目">
+              <img src="/personal/assets/project-digital-twin.png?v=20260731a" alt="授权数字分身项目公开页预览" width="1280" height="720" loading="lazy" decoding="async">
+            </a>
+          </article>
+
+          <article class="chess-row reverse reveal" data-motion="work-item">
+            <a class="visual-frame game-frame liquid-glass" href="https://github.com/ETO-ze/yinyu-fenghuan-damaoxian" target="_blank" rel="noopener noreferrer" aria-label="打开银羽风环大冒险 GitHub 仓库">
+              <img src="/personal/assets/project-silverwing-level.png?v=20260731a" alt="银羽风环大冒险游戏关卡预览" width="480" height="854" loading="lazy" decoding="async">
+            </a>
+            <div class="chess-copy liquid-glass">
+              <h3>银羽风环大冒险</h3>
+              <p>
+                基于 Godot 4 和 GDScript 制作的 2D 横版平台游戏 Demo。当前 Beta 0.3 正在完善双关卡流程、可编辑关卡、收集状态、云平台反馈和结算体验。
+              </p>
+              <a class="button primary liquid-glass-strong" href="https://github.com/ETO-ze/yinyu-fenghuan-damaoxian" target="_blank" rel="noopener noreferrer">查看 GitHub 项目 <span class="button-icon" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="capabilities" data-motion-section="practice">
+        <span class="section-kicker liquid-glass reveal" data-motion="section-label">Practice</span>
+        <h2 class="section-heading reveal" data-motion="section-heading">我通常怎样把想法做成可用的东西。</h2>
+        <div class="feature-grid">
+          <article class="feature-card liquid-glass reveal" data-motion="practice-item">
+            <span class="feature-icon cyan">01</span>
+            <h3>工具开发</h3>
+            <p>从明确的问题开始，把 API、脚本和桌面自动化组合成可以重复使用的工具。</p>
+          </article>
+          <article class="feature-card liquid-glass reveal" data-motion="practice-item">
+            <span class="feature-icon gold">02</span>
+            <h3>研究与验证</h3>
+            <p>整理数据、记录假设、回看结果，让每一次判断都能找到依据。</p>
+          </article>
+          <article class="feature-card liquid-glass reveal" data-motion="practice-item">
+            <span class="feature-icon rose">03</span>
+            <h3>界面与体验</h3>
+            <p>把复杂信息整理成清楚的页面，让状态和下一步一眼可见。</p>
+          </article>
+          <article class="feature-card liquid-glass reveal" data-motion="practice-item">
+            <span class="feature-icon green">04</span>
+            <h3>部署与边界</h3>
+            <p>公开内容、只读数据和敏感操作分开部署，让访问路径简单且可控。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats-section" id="stack" data-motion-section="stack">
+        <div class="stat-panel liquid-glass reveal" data-motion="stack-item">
+          <div class="stat">
+            <span class="stat-value">Tools</span>
+            <span class="stat-label">Automation / Utilities</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">Research</span>
+            <span class="stat-label">Markets / Data</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">Web</span>
+            <span class="stat-label">Vite / FastAPI / Docker</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">Notes</span>
+            <span class="stat-label">Maps / Writing</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-motion-section="boundaries">
+        <span class="section-kicker liquid-glass reveal" data-motion="section-label">Boundaries</span>
+        <h2 class="section-heading reveal" data-motion="section-heading">公开内容与私人工作区，各自有边界。</h2>
+        <div class="testimonial-grid">
+          <article class="testimonial-card liquid-glass reveal" data-motion="boundary-card">
+            <p class="quote">Open to read.</p>
+            <p>个人介绍、项目和文章保持公开，访问不需要额外权限。</p>
+            <div class="byline">个人主页</div>
+            <div class="role">duskrain.cn</div>
+          </article>
+          <article class="testimonial-card liquid-glass reveal" data-motion="boundary-card">
+            <p class="quote">Quiet by design.</p>
+            <p>状态看板只展示必要信息，默认不提供控制操作。</p>
+            <div class="byline">状态看板</div>
+            <div class="role">duskrain.cn/dashboard</div>
+          </article>
+          <article class="testimonial-card liquid-glass reveal" data-motion="boundary-card">
+            <p class="quote">Private by default.</p>
+            <p>管理、交易和内部接口留在认证之后，不从公开页面直接暴露。</p>
+            <div class="byline">受保护区域</div>
+            <div class="role">Authelia protected</div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <section class="guestbook-section" id="guestbook" aria-labelledby="guestbook-title">
+      <div class="guestbook-inner">
+        <div class="guestbook-heading reveal">
+          <span class="section-kicker liquid-glass">Guestbook</span>
+          <h2 class="section-heading" id="guestbook-title">留一句话。</h2>
+          <p class="section-lede">公开可读，登录后可以留言。这里先作为小范围测试。</p>
+        </div>
+
+        <div class="guestbook-panel liquid-glass reveal">
+          <form class="guestbook-form" data-guestbook-form hidden>
+            <label for="guestbook-message">留言内容</label>
+            <textarea id="guestbook-message" name="body" maxlength="500" rows="4" placeholder="写点什么……" required></textarea>
+            <div class="guestbook-form-footer">
+              <span><span data-guestbook-count>0</span> / 500</span>
+              <button class="button primary liquid-glass-strong" type="submit">发布留言</button>
+            </div>
+          </form>
+          <div class="guestbook-signin" data-guestbook-signin>
+            <p>登录后才能发布留言。</p>
+            <a class="button primary liquid-glass-strong" href="/login/?next=/%23guestbook">登录</a>
+          </div>
+          <p class="guestbook-status" data-guestbook-status role="status" aria-live="polite"></p>
+          <div class="guestbook-list" data-guestbook-list aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-cta" id="contact">
+      <div class="footer-inner">
+        <h2 class="footer-title reveal" data-motion="footer-item">The work stays public.</h2>
+        <p class="footer-copy reveal" data-motion="footer-item">
+          公开联系目前以 GitHub 为主。项目记录和文章会持续补充，敏感操作仍留在受保护区域。
+        </p>
+        <div class="footer-actions reveal" data-motion="footer-item">
+          <a class="button primary liquid-glass-strong" href="https://github.com/ETO-ze" target="_blank" rel="noopener noreferrer">在 GitHub 联系 <span class="button-icon" aria-hidden="true">→</span></a>
+          <a class="button solid" href="/dashboard/">查看状态</a>
+        </div>
+        <div class="footer-bar">
+          <span>© 2026 DuskRain.</span>
+          <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="#work">Work</a>
+            <a href="/stock-analysis/">Stock</a>
+            <a href="/privacy/">隐私</a>
+            <a href="/terms/">条款</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+    <script>
+// Lightweight progressive enhancement used before the Anime.js experiment.
+(() => {
+      const root = document.documentElement;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const desktopPointer = window.matchMedia("(min-width: 768px) and (pointer: fine)").matches;
+
+      const updatePointer = (x, y) => {
+        root.style.setProperty("--mx", `${x}px`);
+        root.style.setProperty("--my", `${y}px`);
+      };
+
+      if (!reducedMotion && desktopPointer) {
+        updatePointer(window.innerWidth * 0.5, window.innerHeight * 0.2);
+
+        window.addEventListener("pointermove", (event) => {
+          updatePointer(event.clientX, event.clientY);
+        }, { passive: true });
+
+        window.addEventListener("mouseleave", () => {
+          updatePointer(window.innerWidth * 0.5, window.innerHeight * 0.2);
+        });
+      }
+
+      const revealItems = Array.from(document.querySelectorAll(".reveal"));
+      if (reducedMotion || !("IntersectionObserver" in window)) {
+        revealItems.forEach((element) => element.classList.add("in-view"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealItems.forEach((element, index) => {
+        element.style.transitionDelay = `${Math.min(index * 42, 260)}ms`;
+        observer.observe(element);
+      });
+    })();
+
+// Shared account state and the first public guestbook surface.
+(() => {
+  "use strict";
+
+  const API_ROOT = "/api/auth";
+  const authLink = document.querySelector("[data-auth-link]");
+  const authLabel = document.querySelector("[data-auth-label]");
+  const avatar = document.querySelector("[data-auth-avatar]");
+  const avatarImage = document.querySelector("[data-auth-avatar-image]");
+  const avatarInitial = document.querySelector("[data-auth-avatar-initial]");
+  const form = document.querySelector("[data-guestbook-form]");
+  const signIn = document.querySelector("[data-guestbook-signin]");
+  const list = document.querySelector("[data-guestbook-list]");
+  const status = document.querySelector("[data-guestbook-status]");
+  const textarea = form?.querySelector("textarea");
+  const counter = document.querySelector("[data-guestbook-count]");
+  let currentUser = null;
+  let csrfToken = "";
+
+  const jsonRequest = async (path, options = {}, retry = true) => {
+    const method = options.method || "GET";
+    const headers = { Accept: "application/json", ...(options.headers || {}) };
+    if (method !== "GET" && method !== "HEAD") {
+      if (!csrfToken) {
+        const csrfResponse = await fetch(`${API_ROOT}/csrf`, {
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { Accept: "application/json" },
+        });
+        if (!csrfResponse.ok) throw new Error("无法建立安全会话。");
+        csrfToken = (await csrfResponse.json()).csrf_token || "";
+      }
+      headers["Content-Type"] = "application/json";
+      headers["X-CSRF-Token"] = csrfToken;
+    }
+    const response = await fetch(`${API_ROOT}${path}`, {
+      ...options,
+      method,
+      headers,
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+    let data = {};
+    try { data = await response.json(); } catch (_) { data = {}; }
+    if (!response.ok) {
+      if (response.status === 403 && data.error === "csrf_rejected" && retry) {
+        csrfToken = "";
+        return jsonRequest(path, options, false);
+      }
+      const error = new Error(data.message || "请求没有完成，请稍后再试。");
+      error.status = response.status;
+      throw error;
+    }
+    return data;
+  };
+
+  const initialFor = (name) => Array.from((name || "D").trim())[0]?.toUpperCase() || "D";
+
+  const renderAccount = (session) => {
+    currentUser = session.authenticated ? session.user : null;
+    if (!authLink || !authLabel) return;
+    if (!currentUser) {
+      authLink.href = `/login/?next=${encodeURIComponent(`${location.pathname}${location.hash}`)}`;
+      authLink.dataset.authenticated = "false";
+      authLabel.textContent = "Login";
+      if (avatar) avatar.hidden = true;
+      if (form) form.hidden = true;
+      if (signIn) signIn.hidden = false;
+      return;
+    }
+    authLink.href = "/account/";
+    authLink.dataset.authenticated = "true";
+    authLink.title = `${currentUser.display_name} · 个人主页`;
+    authLabel.textContent = currentUser.display_name;
+    if (avatar) avatar.hidden = false;
+    if (avatarInitial) avatarInitial.textContent = initialFor(currentUser.display_name);
+    if (avatarImage && currentUser.avatar_url) {
+      avatarImage.src = currentUser.avatar_url;
+      avatarImage.hidden = false;
+      avatarImage.addEventListener("error", () => { avatarImage.hidden = true; }, { once: true });
+    }
+    if (form) form.hidden = false;
+    if (signIn) signIn.hidden = true;
+  };
+
+  const makeAvatar = (author) => {
+    const shell = document.createElement("span");
+    shell.className = "guestbook-avatar";
+    const fallback = document.createElement("span");
+    fallback.textContent = initialFor(author.display_name);
+    shell.append(fallback);
+    if (author.avatar_url) {
+      const image = document.createElement("img");
+      image.src = author.avatar_url;
+      image.alt = "";
+      image.referrerPolicy = "no-referrer";
+      image.addEventListener("error", () => image.remove(), { once: true });
+      shell.append(image);
+    }
+    return shell;
+  };
+
+  const renderEntries = (entries) => {
+    if (!list) return;
+    list.replaceChildren();
+    if (!entries.length) {
+      const empty = document.createElement("p");
+      empty.className = "guestbook-empty";
+      empty.textContent = "还没有留言。";
+      list.append(empty);
+      return;
+    }
+    entries.forEach((entry) => {
+      const article = document.createElement("article");
+      article.className = "guestbook-entry";
+      const head = document.createElement("header");
+      head.append(makeAvatar(entry.author));
+      const identity = document.createElement("div");
+      const name = document.createElement("strong");
+      name.textContent = entry.author.display_name;
+      const time = document.createElement("time");
+      time.dateTime = new Date(entry.created_at * 1000).toISOString();
+      time.textContent = new Intl.DateTimeFormat("zh-CN", {
+        month: "short", day: "numeric", hour: "2-digit", minute: "2-digit",
+      }).format(new Date(entry.created_at * 1000));
+      identity.append(name, time);
+      head.append(identity);
+      if (entry.can_delete) {
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "guestbook-delete";
+        remove.textContent = "删除";
+        remove.addEventListener("click", async () => {
+          remove.disabled = true;
+          try {
+            await jsonRequest(`/guestbook/${encodeURIComponent(entry.id)}`, { method: "DELETE" });
+            article.remove();
+            if (status) status.textContent = "留言已删除。";
+          } catch (error) {
+            remove.disabled = false;
+            if (status) status.textContent = error.message;
+          }
+        });
+        head.append(remove);
+      }
+      const body = document.createElement("p");
+      body.textContent = entry.body;
+      article.append(head, body);
+      list.append(article);
+    });
+  };
+
+  textarea?.addEventListener("input", () => {
+    if (counter) counter.textContent = String(textarea.value.length);
+  });
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!currentUser) return location.assign("/login/?next=/%23guestbook");
+    if (!form.checkValidity()) return form.reportValidity();
+    const button = form.querySelector("button[type='submit']");
+    button.disabled = true;
+    if (status) status.textContent = "正在发布……";
+    try {
+      const result = await jsonRequest("/guestbook", {
+        method: "POST",
+        body: JSON.stringify({ body: textarea.value }),
+      });
+      textarea.value = "";
+      if (counter) counter.textContent = "0";
+      const listing = await jsonRequest("/guestbook");
+      renderEntries(listing.entries || [result.entry]);
+      if (status) status.textContent = "留言已发布。";
+    } catch (error) {
+      if (error.status === 401) return location.assign("/login/?next=/%23guestbook");
+      if (status) status.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  if (!authLink && !list) return;
+  Promise.all([
+    jsonRequest("/session"),
+    list ? jsonRequest("/guestbook") : Promise.resolve({ entries: [] }),
+  ]).then(([session, guestbook]) => {
+    renderAccount(session);
+    renderEntries(guestbook.entries || []);
+  }).catch(() => {
+    renderAccount({ authenticated: false });
+    if (status) status.textContent = "留言暂时无法加载。";
+  });
+})();
+  </script>
+</body>
+</html>

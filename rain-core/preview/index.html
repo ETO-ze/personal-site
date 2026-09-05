@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="color-scheme" content="dark" />
+    <title>Rain Core / Boundary Study 01</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="lab-shell">
+      <header class="lab-header">
+        <a class="back-link" href="/" aria-label="返回 DuskRain 主站">← DUSKRAIN</a>
+        <p class="lab-kicker">RAIN CORE / STATIC GEOMETRY</p>
+        <h1><span data-study-name>Boundary Study</span> <span data-study-number>01</span></h1>
+        <p class="lab-copy" data-study-copy>独立 SVG 结构审查：断续边界、局部轮廓与上右侧访问 Gate。</p>
+      </header>
+
+      <nav class="layer-picker" aria-label="Rain Core 图层">
+        <a data-layer-link="boundary" href="?layer=boundary">01 / Boundary</a>
+        <a data-layer-link="index" href="?layer=index">02 / Index</a>
+        <a data-layer-link="rain" href="?layer=rain">03 / Rain Vector</a>
+        <a data-layer-link="router" href="?layer=router">04 / Router</a>
+        <a data-layer-link="structure" href="?layer=structure">05 / Structure</a>
+        <a data-layer-link="glass" href="?layer=glass">06 / Glass</a>
+        <a data-layer-link="kernel" href="?layer=kernel">07 / Kernel</a>
+        <a data-layer-link="ports" href="?layer=ports">08 / Ports</a>
+        <a data-layer-link="full" href="?layer=full">Full Assembly</a>
+        <a href="./v2/">V2 / Spatial Preview</a>
+      </nav>
+
+      <section class="review-controls" aria-label="预览控制">
+        <fieldset>
+          <legend>Background</legend>
+          <button type="button" data-background="dark" aria-pressed="true">Dark</button>
+          <button type="button" data-background="grid" aria-pressed="false">Grid</button>
+          <button type="button" data-background="light" aria-pressed="false">Light</button>
+        </fieldset>
+        <fieldset>
+          <legend>Scale</legend>
+          <button type="button" data-scale="1" aria-pressed="true">100%</button>
+          <button type="button" data-scale="0.5" aria-pressed="false">50%</button>
+          <button type="button" data-scale="0.25" aria-pressed="false">25%</button>
+        </fieldset>
+      </section>
+
+      <div class="motion-scroll-shell" data-motion-shell>
+        <section class="boundary-stage" data-background="dark" aria-labelledby="boundary-stage-title">
+          <div class="stage-status">
+            <p id="boundary-stage-title" data-layer-status>LAYER / 01 — BOUNDARY</p>
+            <p data-layer-spec>R≈405 · 5 BROKEN ARCS · GATE / 320°</p>
+          </div>
+          <div class="boundary-canvas" data-scale="1" aria-busy="true"></div>
+        </section>
+        <section class="scroll-story" data-scroll-story aria-label="Rain Core 滚动叙事">
+          <p>SCROLL TO TRANSFORM</p>
+        </section>
+      </div>
+
+      <footer class="lab-footer">
+        <p>QA: 100% / 50% / 25% · dark / grid / light · static only</p>
+        <p>NO ANIMATION · NO HOMEPAGE REPLACEMENT</p>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
