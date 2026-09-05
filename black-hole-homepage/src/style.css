@@ -68,32 +68,20 @@ img {
   background: transparent;
 }
 
-.black-hole-frame,
-.cosmos-scene,
-.background-shade {
+.black-hole-scene {
   position: fixed;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   border: 0;
-  pointer-events: none;
-}
-
-.black-hole-frame {
-  z-index: 0;
   background: #000;
-  filter: saturate(0.72) contrast(1.1) brightness(0.94);
+  pointer-events: none;
+  transition: opacity 700ms ease;
 }
 
-.cosmos-scene {
-  z-index: 1;
-}
-
-.background-shade {
-  z-index: 2;
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, transparent 28%, transparent 66%, rgba(0, 0, 0, 0.72) 100%),
-    radial-gradient(circle at 50% 53%, transparent 0 25%, rgba(0, 0, 0, 0.12) 58%, rgba(0, 0, 0, 0.45) 100%);
+.black-hole-scene.is-beyond-hero {
+  opacity: 0.12;
 }
 
 main,
@@ -116,7 +104,7 @@ main,
   left: 0;
   min-height: 50px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(10, 10, 11, 0.72);
+  background: rgba(3, 4, 6, 0.5);
   backdrop-filter: saturate(180%) blur(20px);
 }
 
@@ -182,16 +170,21 @@ main,
 
 .hero {
   position: relative;
-  display: grid;
+  display: flex;
   min-height: 100svh;
-  justify-items: center;
-  padding-top: clamp(110px, 14vh, 160px);
-  padding-bottom: 58px;
-  text-align: center;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: clamp(96px, 12vh, 132px);
+  padding-bottom: clamp(96px, 12vh, 132px);
+  text-align: left;
 }
 
 .hero-copy {
-  width: min(1120px, 100%);
+  position: relative;
+  z-index: 2;
+  width: min(620px, 46vw);
+  margin-left: clamp(0px, 2vw, 28px);
+  top: -3vh;
 }
 
 .kicker {
@@ -205,31 +198,35 @@ main,
 }
 
 .hero h1 {
-  margin: 16px 0 0;
-  font-family: 'Geist Pixel', ui-monospace, monospace;
-  font-size: clamp(58px, 6.55vw, 108px);
-  font-weight: 400;
-  letter-spacing: 0.075em;
-  line-height: 1.02;
+  margin: 17px 0 0;
+  font-size: clamp(72px, 7.7vw, 128px);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 0.86;
+  white-space: nowrap;
   text-shadow:
-    1px 0 rgba(87, 183, 255, 0.22),
-    -1px 0 rgba(100, 255, 205, 0.1),
-    0 3px 35px #000,
-    0 0 24px rgba(110, 194, 255, 0.09);
+    0 2px 28px rgba(0, 0, 0, 0.95),
+    0 0 54px rgba(0, 0, 0, 0.72);
 }
 
-.hero-title span {
-  display: block;
-  white-space: nowrap;
+.hero-thesis {
+  margin: 26px 0 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(20px, 1.7vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-shadow: 0 2px 24px #000;
 }
 
 .hero-intro {
-  margin: 25px auto 0;
-  color: rgba(255, 255, 255, 0.73);
-  font-size: clamp(17px, 1.7vw, 24px);
-  font-weight: 450;
-  letter-spacing: -0.025em;
-  line-height: 1.5;
+  width: min(520px, 100%);
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: clamp(15px, 1.25vw, 19px);
+  font-weight: 430;
+  letter-spacing: 0;
+  line-height: 1.55;
   text-shadow: 0 2px 20px #000;
 }
 
@@ -259,18 +256,21 @@ main,
 }
 
 .link-row--hero {
-  justify-content: center;
-  margin-top: 22px;
+  justify-content: flex-start;
+  margin-top: 25px;
 }
 
 .link-row--hero a {
-  color: #7fc2ff;
-  font-size: 18px;
+  color: #8dcaff;
+  font-size: 17px;
   text-shadow: 0 1px 18px #000;
 }
 
 .now-note {
-  align-self: end;
+  position: absolute;
+  z-index: 2;
+  bottom: 32px;
+  left: calc(var(--page-pad) + clamp(0px, 2vw, 28px));
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1052,6 +1052,10 @@ main,
 }
 
 @media (max-width: 900px) {
+  .hero-copy {
+    width: min(520px, 58vw);
+  }
+
   .spotlight--food {
     grid-template-columns: 1fr;
     align-items: start;
@@ -1115,22 +1119,52 @@ main,
   }
 
   .hero {
+    min-height: 100svh;
+    align-items: flex-start;
     padding-inline: 20px;
-    padding-top: 105px;
+    padding-top: 98px;
+    padding-bottom: 86px;
+  }
+
+  .hero-copy {
+    width: 100%;
+    margin-left: 0;
+    top: 0;
   }
 
   .hero h1 {
-    font-size: clamp(45px, 13.5vw, 70px);
-    line-height: 0.94;
-    letter-spacing: -0.035em;
+    margin-top: 14px;
+    font-size: clamp(43px, 13.8vw, 64px);
+    letter-spacing: 0;
+    line-height: 0.9;
   }
 
-  .hero-title span {
-    white-space: normal;
+  .hero-thesis {
+    margin-top: 20px;
+    font-size: 18px;
   }
 
   .hero-intro {
-    width: min(330px, 100%);
+    width: min(315px, 100%);
+    margin-top: 9px;
+    font-size: 14px;
+  }
+
+  .link-row--hero {
+    gap: 14px 20px;
+    margin-top: 19px;
+  }
+
+  .link-row--hero a {
+    font-size: 15px;
+  }
+
+  .now-note {
+    right: 20px;
+    bottom: 18px;
+    left: 20px;
+    width: fit-content;
+    max-width: calc(100% - 40px);
   }
 
   .spotlight {

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import CosmosScene from './components/CosmosScene.vue'
+import BlackHoleScene from './components/BlackHoleScene.vue'
 import { ecosystem, sideProjects } from './data/projects'
 
 const menuOpen = ref(false)
@@ -173,15 +173,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="site-shell">
-    <iframe
-      class="black-hole-frame"
-      src="/black-hole/black-hole/index.html"
-      title=""
-      tabindex="-1"
-      aria-hidden="true"
-    ></iframe>
-    <CosmosScene />
-    <div class="background-shade" aria-hidden="true"></div>
+    <BlackHoleScene />
 
     <header class="site-header">
       <div class="nav-inner">
@@ -234,11 +226,9 @@ onBeforeUnmount(() => {
     <main>
       <section id="home" class="hero page-width">
         <div class="hero-copy reveal">
-          <p class="kicker">DUSKRAIN / ETO-ze</p>
-          <h1 class="hero-title">
-            <span>SYSTEMS BUILT</span>
-            <span>TO EVOLVE.</span>
-          </h1>
+          <p class="kicker">INDEPENDENT SYSTEMS / ETO-ze</p>
+          <h1 class="hero-title">DUSKRAIN</h1>
+          <p class="hero-thesis">Systems built to evolve.</p>
           <p class="hero-intro">Independent software, hardware and experiments by ETO-ze.</p>
           <div class="link-row link-row--hero">
             <a href="#latest">Explore the work <span>›</span></a>
